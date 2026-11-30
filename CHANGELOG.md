@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## 0.5.0: Epic 05 (26/11/2026)
+
+- Faixa de benefícios com os pilares da loja (Amaral).
+- Filtro rápido por categoria (Amaral).
+
 ## 0.4.1: Correção (26/11/2026)
 
 - Correção: o README repetia seções.

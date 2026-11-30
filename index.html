@@ -89,7 +89,20 @@
     </div>
   </section>
 
+  <section class="beneficios largura" aria-label="Por que comprar na Gôndola">
+    <ul>
+      <li data-cor="verde"><strong>Entrega rápida</strong><span>Seu pedido chega em poucos dias.</span></li>
+      <li data-cor="ceu"><strong>Pagamento seguro</strong><span>Seus dados ficam protegidos.</span></li>
+      <li data-cor="mel"><strong>Troca fácil</strong><span>Até 7 dias para trocar.</span></li>
+      <li data-cor="rosa"><strong>Atendimento humano</strong><span>Gente de verdade para ajudar.</span></li>
+    </ul>
+  </section>
+  
   <main id="produtos" class="largura">
+     <fieldset id="categorias" class="categorias">
+      <legend class="so-leitor">Categoria</legend>
+      <label class="categoria"><input id="cat-tudo" type="radio" name="categoria" value="" form="busca" checked><span>Tudo</span></label>
+    </fieldset>
     <p id="situacao" class="situacao" role="status"></p>
     <ul id="prateleira" class="prateleira"></ul>
 
@@ -131,7 +144,7 @@
       </div>
     </div>
     <div class="largura rodape-base">
-      <p>Produtos fictícios, com preços em dólar. Site na versão 0.4.1.</p>
+      <p>Produtos fictícios, com preços em dólar. Site na versão 0.5.0.</p>
     </div>
   </footer>
 
@@ -140,6 +153,10 @@
     <div id="detalhes-corpo"></div>
   </dialog>
 
+  <template id="modelo-categoria">
+    <label class="categoria"><input type="radio" name="categoria" form="busca"><span></span></label>
+  </template>
+  
   <template id="modelo-vazio"><li class="card-vazio"></li></template>
 
   <template id="modelo-card">

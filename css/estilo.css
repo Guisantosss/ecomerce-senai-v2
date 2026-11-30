@@ -425,3 +425,52 @@ button { border: 0; font: inherit; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+.beneficios ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.beneficios li { display: grid; gap: 2px; padding: 16px; border-radius: 20px; background: var(--cor); }
+.beneficios strong { font-size: 1.125rem; font-weight: 800; line-height: 1.2; }
+
+@media (min-width: 1000px) {
+  .beneficios ul { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .beneficios li { padding: 20px 24px; }
+}
+
+/* Filtro por categoria */
+
+.categorias {
+  display: flex;
+  gap: 8px;
+  min-width: 0;
+  margin: 24px calc(var(--borda) * -1) 0;
+  padding: 4px var(--borda) 12px;
+  border: 0;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.categoria { position: relative; flex: none; }
+.categoria input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+
+.categoria span {
+  display: block;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--cor, var(--neutro));
+  font-weight: 600;
+}
+
+.categoria:hover span { box-shadow: inset 0 0 0 2px var(--tinta); }
+.categoria input:checked + span { background: var(--tinta); color: var(--papel); }
+.categoria input:focus-visible + span { outline: 3px solid var(--azul); outline-offset: 2px; }
+
+@media (min-width: 1000px) {
+  .categorias { flex-wrap: wrap; overflow: visible; }
+}
