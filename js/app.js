@@ -142,3 +142,4 @@ $("#categorias").addEventListener("click", ({ target }) => {
   campos.termo.value = "";
   consultar();
 });
+consultar();
