@@ -1,5 +1,12 @@
 # Histórico de versões
 
+## 0.6.0: Epic 06 (30/11/2026)
+
+- Carrinho de compra, que fica salvo no navegador.
+- Janela de compra, com o resumo do pedido e o botão Comprar agora nos detalhes.
+- QR code do pedido, gerado pela API goQR.
+- Visual do carrinho e da compra no celular e no computador.
+
 ## 0.5.1: Correção (30/11/2026)
 
 - Correção: data da versão 0.5.0.
