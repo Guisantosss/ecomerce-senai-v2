@@ -378,7 +378,7 @@ button { border: 0; font: inherit; cursor: pointer; }
 
 /* Detalhes */
 
-.detalhes {
+.janela {
   width: min(900px, 100% - 32px);
   max-height: calc(100dvh - 32px);
   padding: 0;
@@ -387,8 +387,8 @@ button { border: 0; font: inherit; cursor: pointer; }
   color: var(--tinta);
 }
 
-.detalhes::backdrop { background: rgb(12 20 69 / 0.75); }
-.detalhes > form { position: sticky; z-index: 1; top: 0; height: 0; }
+.janela::backdrop { background: rgb(12 20 69 / 0.75); }
+.janela > form { position: sticky; z-index: 1; top: 0; height: 0; }
 
 .fechar {
   position: absolute;
@@ -581,3 +581,21 @@ button { border: 0; font: inherit; cursor: pointer; }
 .fechamento { padding: 16px 24px 24px; border-top: 1px solid var(--neutro); }
 .total { display: flex; align-items: baseline; justify-content: space-between; font-size: 1.125rem; font-weight: 650; }
 .total strong { font-size: 1.75rem; font-weight: 850; letter-spacing: -0.02em; }
+
+.finalizar { width: 100%; min-height: 52px; margin-top: 14px; background: var(--amarelo); font-size: 1.125rem; }
+
+/* Janela de compra */
+
+.compra { width: min(780px, 100% - 32px); }
+.compra-grade { display: grid; }
+.pedido { padding: 28px 24px 24px; }
+.compra h2 { padding-right: 56px; font-size: 1.875rem; font-weight: 850; line-height: 1.1; letter-spacing: -0.02em; }
+
+.resumo { margin: 16px 0; padding: 0; list-style: none; }
+.resumo li { display: flex; justify-content: space-between; gap: 16px; padding-block: 10px; border-bottom: 1px solid var(--neutro); }
+
+.pagamento { display: grid; justify-items: center; gap: 14px; padding: 28px 24px; background: var(--amarelo); text-align: center; }
+.pagamento .botao { width: 100%; background: var(--tinta); color: var(--papel); }
+
+.pronto { display: grid; justify-items: center; gap: 12px; padding: 56px 28px 40px; text-align: center; }
+.pronto p { max-width: 40ch; }

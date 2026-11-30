@@ -107,6 +107,8 @@ async function abrirDetalhes(id) {
       colocarNoCarrinho(produto);
       abrirCarrinho();
     });
+    $(".comprar", ficha).disabled = produto.stock === 0;
+    $(".comprar", ficha).addEventListener("click", () => abrirCompra([Carrinho.item(produto)]));
     corpo.replaceChildren(ficha);
   } catch (erro) {
     if (!sinal.aborted) corpo.textContent = `${erro.message} Feche e tente de novo.`;
