@@ -1,8 +1,8 @@
 # Gôndola
 
-Catálogo de produtos feito com HTML, CSS e JavaScript puro. Os dados vêm da API pública [DummyJSON](https://dummyjson.com/docs/products).
+Catálogo de produtos feito com HTML, CSS e JavaScript puro. Os produtos vêm da API pública [DummyJSON](https://dummyjson.com/docs/products) e o QR code da compra, da API [goQR](https://goqr.me/api/).
 
-- **Versão:** 0.5.1 ([histórico](CHANGELOG.md))
+- **Versão:** 0.6.0 ([histórico](CHANGELOG.md))
 - **Site:** https://guisantosss.github.io/ecomerce-senai-v2/
 - **Código:** https://github.com/Guisantosss/ecomerce-senai-v2
 - **Equipe:** G Santos e Amaral
@@ -18,6 +18,7 @@ O trabalho está dividido em epics. Cada epic vira uma versão.
 | 03 | Cabeçalho e rodapé |
 | 04 | Carrossel, busca e impacto visual |
 | 05 | Faixa de benefícios e filtro por categoria |
+| 06 | Carrinho, janela de compra e QR code |
 
 ## O que o site faz
 
@@ -31,6 +32,8 @@ O trabalho está dividido em epics. Cada epic vira uma versão.
 - Vitrine de abertura com produtos na prateleira.
 - Faixa de benefícios com os pilares da loja.
 - Filtro rápido por categoria, com uma cor para cada grupo.
+- Carrinho de compra: adiciona, muda a quantidade, tira e soma o total. Fica salvo no navegador.
+- Janela de compra com o resumo do pedido e um QR code com o número e o total.
 
 ## Como abrir
 
@@ -50,10 +53,13 @@ Com Node 22 ou mais novo, rode `npm test`. Os casos estão em [docs/teste-da-api
 | `css/estilo.css` | Visual |
 | `js/api.js` | Consultas à API e limite de 20 produtos |
 | `js/dados.js` | Categorias, cores e palavras em português |
+| `js/carrinho.js` | Regras do carrinho: somar, respeitar o estoque e guardar |
+| `js/qrcode.js` | Endereço do QR code na API goQR |
 | `js/app.js` | Cards, busca e detalhes |
+| `js/compra.js` | Gaveta do carrinho e janela de compra |
 | `js/carrossel.js` | Carrossel de destaques |
 | `img/` | Fotos da vitrine e do carrossel |
-| `tests/api.test.js` | Testes da API |
+| `tests/` | Testes da API, do carrinho e do QR code |
 | `docs/git-flow.md` | Como a equipe usa as branches |
 | `docs/teste-da-api.md` | Teste da API |
 
@@ -64,4 +70,5 @@ O projeto usa git-flow. Leia [docs/git-flow.md](docs/git-flow.md) antes do prime
 ## Limitações
 
 - Os produtos vêm em inglês e com preços em dólar, como a API envia.
+- A compra é simulada: nada é cobrado nem entregue.
 - A busca entende só as palavras em português listadas em `js/dados.js`.

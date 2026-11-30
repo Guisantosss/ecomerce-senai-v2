@@ -144,13 +144,55 @@
       </div>
     </div>
     <div class="largura rodape-base">
-      <p>Produtos fictícios, com preços em dólar. Site na versão 0.5.1.</p>
+      <p>Produtos fictícios, com preços em dólar. Site na versão 0.6.0.</p>
     </div>
   </footer>
 
-  <dialog id="detalhes" class="detalhes" aria-label="Detalhes do produto" closedby="any">
+  <button type="button" id="ver-carrinho" class="ver-carrinho" aria-haspopup="dialog">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 3.5h2.6l2.3 11h10.2l2.4-8H6.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="19.5" r="1.7" fill="currentColor"/><circle cx="16.5" cy="19.5" r="1.7" fill="currentColor"/></svg>
+    Carrinho <span id="contador" class="contador">0</span><span class="so-leitor"> itens</span>
+  </button>
+
+  <p id="recado" class="recado" role="status"></p>
+
+  <dialog id="carrinho" class="gaveta" aria-labelledby="carrinho-titulo" closedby="any">
+    <div class="gaveta-topo">
+      <h2 id="carrinho-titulo">Seu carrinho</h2>
+      <form method="dialog"><button class="fechar" aria-label="Fechar">×</button></form>
+    </div>
+    <p id="carrinho-vazio" class="carrinho-vazio">Seu carrinho está vazio. Use o botão + dos produtos para escolher o que levar.</p>
+    <ul id="itens" class="itens"></ul>
+    <div id="fechamento" class="fechamento">
+      <p class="total">Total <strong id="total"></strong></p>
+      <button type="button" id="finalizar" class="botao finalizar">Finalizar compra</button>
+    </div>
+  </dialog>
+
+  <dialog id="detalhes" class="janela" aria-label="Detalhes do produto" closedby="any">
     <form method="dialog"><button class="fechar" aria-label="Fechar">×</button></form>
     <div id="detalhes-corpo"></div>
+  </dialog>
+
+  <dialog id="compra" class="janela compra" aria-labelledby="compra-titulo" closedby="any">
+    <form method="dialog"><button class="fechar" aria-label="Fechar">×</button></form>
+    <div id="pagar" class="compra-grade">
+      <div class="pedido">
+        <h2 id="compra-titulo">Finalizar compra</h2>
+        <ul id="resumo" class="resumo"></ul>
+        <p class="total">Total <strong id="total-compra"></strong></p>
+      </div>
+      <div class="pagamento">
+        <div id="qr" class="qr"><img id="qrcode" alt="QR code com o resumo do pedido" width="200" height="200"></div>
+        <p id="sem-qr" hidden>O QR code não carregou. Confira sua internet e abra a compra de novo.</p>
+        <p>Aponte a câmera do celular para ver o resumo do pedido. Pagamento simulado: nada é cobrado.</p>
+        <button type="button" id="concluir" class="botao">Concluir compra</button>
+      </div>
+    </div>
+    <div id="pronto" class="pronto" data-cor="verde" hidden>
+      <h2 tabindex="-1">Pedido <span id="numero"></span> confirmado</h2>
+      <p>Obrigado pela compra! Como este site é um exercício, nada foi cobrado nem será entregue.</p>
+      <form method="dialog"><button class="botao">Continuar comprando</button></form>
+    </div>
   </dialog>
 
   <template id="modelo-categoria">
@@ -161,7 +203,7 @@
 
   <template id="modelo-card">
     <li class="card">
-      <div class="palco"><img alt="" width="300" height="300"><span class="desconto"></span></div>
+      <div class="palco"><img alt="" width="300" height="300"><span class="desconto"></span><button type="button" class="colocar">+</button></div>
       <h2 class="nome"></h2>
       <p class="marca"></p>
       <p class="preco">
@@ -186,13 +228,40 @@
         <p class="descricao" lang="en"></p>
         <p class="selos"><span class="nota"></span><span class="estoque"></span></p>
         <p class="codigo"></p>
+        <div class="acoes">
+          <button type="button" class="botao colocar">Adicionar ao carrinho</button>
+          <button type="button" class="botao comprar">Comprar agora</button>
+        </div>
       </div>
     </article>
   </template>
 
+  <template id="modelo-item">
+    <li class="item">
+      <div class="palco"><img alt="" width="80" height="80"></div>
+      <div>
+        <p class="nome"></p>
+        <p class="preco-item"></p>
+        <div class="quantidade">
+          <button type="button" name="menos">−</button>
+          <span class="numero"></span>
+          <button type="button" name="mais">+</button>
+          <button type="button" name="tirar" class="tirar">Tirar</button>
+        </div>
+      </div>
+    </li>
+  </template>
+
+  <template id="modelo-resumo">
+    <li><span class="nome"></span><strong class="preco-item"></strong></li>
+  </template>
+
   <script src="js/api.js"></script>
   <script src="js/dados.js"></script>
+  <script src="js/carrinho.js"></script>
+  <script src="js/qrcode.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/compra.js"></script>
   <script src="js/carrossel.js"></script>
 </body>
 </html>

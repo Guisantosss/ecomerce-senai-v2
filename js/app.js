@@ -48,14 +48,18 @@ function preencher(modelo, produto, foto) {
   $(".desconto", copia).hidden = desconto < 1;
   $(".antes", copia).hidden = desconto < 1;
   $(".estoque", copia).classList.toggle("acabando", produto.stock <= 10);
+  $(".colocar", copia).disabled = produto.stock === 0;
   return copia;
 }
 
 function criarCard(produto) {
   const card = preencher("#modelo-card", produto, produto.thumbnail);
-  const botao = $("button", card);
-  botao.setAttribute("aria-label", `Ver detalhes de ${produto.title}`);
-  botao.addEventListener("click", () => abrirDetalhes(produto.id));
+  const detalhes = $(".botao", card);
+  const colocar = $(".colocar", card);
+  detalhes.setAttribute("aria-label", `Ver detalhes de ${produto.title}`);
+  detalhes.addEventListener("click", () => abrirDetalhes(produto.id));
+  colocar.setAttribute("aria-label", `Adicionar ${produto.title} ao carrinho`);
+  colocar.addEventListener("click", () => colocarNoCarrinho(produto));
   return card;
 }
 
@@ -99,6 +103,12 @@ async function abrirDetalhes(id) {
     const ficha = preencher("#modelo-detalhes", produto, produto.images[0]);
     $(".descricao", ficha).textContent = produto.description;
     $(".codigo", ficha).textContent = `Código ${produto.sku}`;
+    $(".colocar", ficha).addEventListener("click", () => {
+      colocarNoCarrinho(produto);
+      abrirCarrinho();
+    });
+    $(".comprar", ficha).disabled = produto.stock === 0;
+    $(".comprar", ficha).addEventListener("click", () => abrirCompra([Carrinho.item(produto)]));
     corpo.replaceChildren(ficha);
   } catch (erro) {
     if (!sinal.aborted) corpo.textContent = `${erro.message} Feche e tente de novo.`;

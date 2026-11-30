@@ -378,7 +378,7 @@ button { border: 0; font: inherit; cursor: pointer; }
 
 /* Detalhes */
 
-.detalhes {
+.janela {
   width: min(900px, 100% - 32px);
   max-height: calc(100dvh - 32px);
   padding: 0;
@@ -387,8 +387,9 @@ button { border: 0; font: inherit; cursor: pointer; }
   color: var(--tinta);
 }
 
-.detalhes::backdrop { background: rgb(12 20 69 / 0.75); }
-.detalhes > form { position: sticky; z-index: 1; top: 0; height: 0; }
+.janela[open] { animation: subir 0.25s ease-out; }
+.janela::backdrop, .gaveta::backdrop { background: rgb(12 20 69 / 0.75); }
+.janela > form { position: sticky; z-index: 1; top: 0; height: 0; }
 
 .fechar {
   position: absolute;
@@ -404,6 +405,13 @@ button { border: 0; font: inherit; cursor: pointer; }
 }
 
 .fechar:hover { background: var(--azul); }
+
+/* Trava a rolagem da página enquanto uma janela está aberta. */
+html:has(dialog[open]) { overflow: hidden; }
+
+@keyframes subir {
+  from { opacity: 0; transform: translateY(24px); }
+}
 
 #detalhes-corpo:not(:has(.ficha)) { padding: 48px 72px 48px 28px; }
 
@@ -473,4 +481,193 @@ button { border: 0; font: inherit; cursor: pointer; }
 
 @media (min-width: 1000px) {
   .categorias { flex-wrap: wrap; overflow: visible; }
+}
+
+/* Carrinho */
+
+.ver-carrinho {
+  display: flex;
+  position: fixed;
+  z-index: 2;
+  right: var(--borda);
+  bottom: var(--borda);
+  align-items: center;
+  gap: 8px;
+  min-height: 56px;
+  padding: 0 10px 0 18px;
+  border-radius: 999px;
+  background: var(--tinta);
+  color: var(--papel);
+  font-weight: 700;
+  box-shadow: 0 10px 28px rgb(12 20 69 / 0.35);
+}
+
+.ver-carrinho:hover { background: var(--azul); }
+.ver-carrinho svg { width: 24px; height: 24px; }
+
+.contador {
+  display: grid;
+  place-items: center;
+  min-width: 36px;
+  height: 36px;
+  padding-inline: 8px;
+  border-radius: 999px;
+  background: var(--amarelo);
+  color: var(--tinta);
+}
+
+/* O número pula quando um produto entra no carrinho. */
+.contador.pulou { animation: pular 0.4s; }
+
+@keyframes pular {
+  50% { transform: scale(1.35); }
+}
+
+.card .colocar {
+  position: absolute;
+  z-index: 1;
+  right: 10px;
+  bottom: 10px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--tinta);
+  color: var(--papel);
+  font-size: 1.75rem;
+  line-height: 1;
+  transition: transform 0.15s;
+}
+
+.card .colocar:hover { background: var(--amarelo); color: var(--tinta); }
+.card .colocar:active { transform: scale(0.9); }
+.colocar:disabled, .comprar:disabled { opacity: 0.4; pointer-events: none; }
+
+.recado {
+  position: fixed;
+  z-index: 2;
+  right: var(--borda);
+  bottom: calc(var(--borda) + 68px);
+  max-width: min(360px, 100% - 2 * var(--borda));
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: var(--amarelo);
+  font-weight: 650;
+  box-shadow: 0 10px 28px rgb(12 20 69 / 0.25);
+  transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+}
+
+.recado:not(.mostrar) { visibility: hidden; opacity: 0; transform: translateY(8px); }
+
+/* Espaço para o botão do carrinho não cobrir o fim do rodapé no celular. */
+.rodape-base { padding-bottom: 96px; }
+
+.acoes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.acoes .botao { flex: 1 1 180px; min-height: 52px; }
+.ficha .colocar { background: var(--tinta); color: var(--papel); }
+.ficha .colocar:hover { background: var(--azul); }
+.comprar { background: var(--amarelo); }
+
+.gaveta {
+  width: min(440px, 100%);
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0 0 0 auto;
+  padding: 0;
+  border: 0;
+  color: var(--tinta);
+}
+
+.gaveta[open] { display: flex; flex-direction: column; animation: entrar 0.3s ease-out; }
+
+@keyframes entrar {
+  from { transform: translateX(100%); }
+}
+
+.gaveta-topo { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 20px 8px 24px; }
+.gaveta h2 { font-size: 1.75rem; font-weight: 850; letter-spacing: -0.02em; }
+.gaveta .fechar { position: static; }
+
+.carrinho-vazio { padding: 8px 24px; color: var(--suave); }
+
+.itens { flex: 1; min-height: 0; margin: 0; padding: 0 24px; overflow-y: auto; list-style: none; }
+.item { display: grid; grid-template-columns: 80px minmax(0, 1fr); gap: 14px; padding-block: 14px; }
+.item + .item { border-top: 1px solid var(--neutro); }
+.item .palco { border-radius: 16px; }
+.item .nome { font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; }
+.preco-item { font-weight: 800; }
+
+.quantidade { display: flex; align-items: center; gap: 4px; margin-top: 6px; }
+
+.quantidade button {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--neutro);
+  color: var(--tinta);
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.quantidade button:hover { background: var(--azul); color: var(--papel); }
+.quantidade button:disabled { opacity: 0.4; pointer-events: none; }
+.quantidade .tirar:hover { background: var(--oferta); }
+
+.numero { min-width: 2.5ch; font-weight: 700; text-align: center; }
+.quantidade .tirar { width: auto; margin-left: auto; padding-inline: 14px; border-radius: 999px; font-size: 1rem; }
+
+.fechamento { padding: 16px 24px 24px; border-top: 1px solid var(--neutro); }
+.total { display: flex; align-items: baseline; justify-content: space-between; font-size: 1.125rem; font-weight: 650; }
+.total strong { font-size: 1.75rem; font-weight: 850; letter-spacing: -0.02em; }
+
+.finalizar { width: 100%; min-height: 52px; margin-top: 14px; background: var(--amarelo); font-size: 1.125rem; }
+
+/* Janela de compra */
+
+.compra { width: min(780px, 100% - 32px); }
+.compra-grade { display: grid; }
+.pedido { padding: 28px 24px 24px; }
+.compra h2 { font-size: 1.875rem; font-weight: 850; line-height: 1.1; letter-spacing: -0.02em; }
+.pedido h2 { padding-right: 56px; }
+.pedido .total { margin-top: 8px; }
+
+.resumo { margin: 16px 0; padding: 0; list-style: none; }
+.resumo li { display: flex; justify-content: space-between; gap: 16px; padding-block: 10px; border-bottom: 1px solid var(--neutro); }
+.resumo strong { white-space: nowrap; }
+
+.pagamento { display: grid; justify-items: center; gap: 14px; padding: 28px 24px; background: var(--amarelo); text-align: center; }
+.pagamento p { max-width: 32ch; font-size: 0.9375rem; }
+.pagamento .botao { width: 100%; min-height: 52px; background: var(--tinta); color: var(--papel); font-size: 1.125rem; }
+.pagamento .botao:hover { background: var(--azul); }
+
+.pronto { display: grid; justify-items: center; gap: 12px; padding: 56px 28px 40px; text-align: center; }
+.pronto h2:focus { outline: none; box-shadow: none; }
+.pronto p { max-width: 40ch; }
+.pronto .botao { min-height: 52px; margin-top: 8px; padding-inline: 28px; background: var(--amarelo); }
+
+.pronto::before {
+  content: "✓" / "";
+  display: grid;
+  place-items: center;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: var(--cor);
+  font-size: 2.5rem;
+  font-weight: 850;
+}
+
+/* Fundo branco em volta do QR code: a câmera precisa dessa margem para ler. */
+.qr { padding: 14px; border-radius: 20px; background: var(--papel); }
+.qr img { width: 200px; height: 200px; background: var(--neutro); }
+
+@media (min-width: 480px) {
+  .gaveta { border-radius: 28px 0 0 28px; }
+}
+
+@media (min-width: 700px) {
+  .rodape-base { padding-bottom: 20px; }
+  .compra-grade { grid-template-columns: 1.25fr 1fr; }
+  .pedido { padding: 40px 32px; }
+  .pagamento { align-content: center; padding: 72px 32px 32px; }
 }
