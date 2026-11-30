@@ -387,7 +387,8 @@ button { border: 0; font: inherit; cursor: pointer; }
   color: var(--tinta);
 }
 
-.janela::backdrop { background: rgb(12 20 69 / 0.75); }
+.janela[open] { animation: subir 0.25s ease-out; }
+.janela::backdrop, .gaveta::backdrop { background: rgb(12 20 69 / 0.75); }
 .janela > form { position: sticky; z-index: 1; top: 0; height: 0; }
 
 .fechar {
@@ -404,6 +405,13 @@ button { border: 0; font: inherit; cursor: pointer; }
 }
 
 .fechar:hover { background: var(--azul); }
+
+/* Trava a rolagem da página enquanto uma janela está aberta. */
+html:has(dialog[open]) { overflow: hidden; }
+
+@keyframes subir {
+  from { opacity: 0; transform: translateY(24px); }
+}
 
 #detalhes-corpo:not(:has(.ficha)) { padding: 48px 72px 48px 28px; }
 
@@ -474,6 +482,7 @@ button { border: 0; font: inherit; cursor: pointer; }
 @media (min-width: 1000px) {
   .categorias { flex-wrap: wrap; overflow: visible; }
 }
+
 /* Carrinho */
 
 .ver-carrinho {
@@ -490,8 +499,10 @@ button { border: 0; font: inherit; cursor: pointer; }
   background: var(--tinta);
   color: var(--papel);
   font-weight: 700;
+  box-shadow: 0 10px 28px rgb(12 20 69 / 0.35);
 }
 
+.ver-carrinho:hover { background: var(--azul); }
 .ver-carrinho svg { width: 24px; height: 24px; }
 
 .contador {
@@ -503,6 +514,13 @@ button { border: 0; font: inherit; cursor: pointer; }
   border-radius: 999px;
   background: var(--amarelo);
   color: var(--tinta);
+}
+
+/* O número pula quando um produto entra no carrinho. */
+.contador.pulou { animation: pular 0.4s; }
+
+@keyframes pular {
+  50% { transform: scale(1.35); }
 }
 
 .card .colocar {
@@ -517,7 +535,12 @@ button { border: 0; font: inherit; cursor: pointer; }
   color: var(--papel);
   font-size: 1.75rem;
   line-height: 1;
+  transition: transform 0.15s;
 }
+
+.card .colocar:hover { background: var(--amarelo); color: var(--tinta); }
+.card .colocar:active { transform: scale(0.9); }
+.colocar:disabled, .comprar:disabled { opacity: 0.4; pointer-events: none; }
 
 .recado {
   position: fixed;
@@ -529,12 +552,20 @@ button { border: 0; font: inherit; cursor: pointer; }
   border-radius: 16px;
   background: var(--amarelo);
   font-weight: 650;
+  box-shadow: 0 10px 28px rgb(12 20 69 / 0.25);
+  transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
 }
 
-.recado:not(.mostrar) { visibility: hidden; }
+.recado:not(.mostrar) { visibility: hidden; opacity: 0; transform: translateY(8px); }
+
+/* Espaço para o botão do carrinho não cobrir o fim do rodapé no celular. */
+.rodape-base { padding-bottom: 96px; }
 
 .acoes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
 .acoes .botao { flex: 1 1 180px; min-height: 52px; }
+.ficha .colocar { background: var(--tinta); color: var(--papel); }
+.ficha .colocar:hover { background: var(--azul); }
+.comprar { background: var(--amarelo); }
 
 .gaveta {
   width: min(440px, 100%);
@@ -547,8 +578,11 @@ button { border: 0; font: inherit; cursor: pointer; }
   color: var(--tinta);
 }
 
-.gaveta[open] { display: flex; flex-direction: column; }
-.gaveta::backdrop { background: rgb(12 20 69 / 0.75); }
+.gaveta[open] { display: flex; flex-direction: column; animation: entrar 0.3s ease-out; }
+
+@keyframes entrar {
+  from { transform: translateX(100%); }
+}
 
 .gaveta-topo { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 20px 8px 24px; }
 .gaveta h2 { font-size: 1.75rem; font-weight: 850; letter-spacing: -0.02em; }
@@ -575,6 +609,10 @@ button { border: 0; font: inherit; cursor: pointer; }
   line-height: 1;
 }
 
+.quantidade button:hover { background: var(--azul); color: var(--papel); }
+.quantidade button:disabled { opacity: 0.4; pointer-events: none; }
+.quantidade .tirar:hover { background: var(--oferta); }
+
 .numero { min-width: 2.5ch; font-weight: 700; text-align: center; }
 .quantidade .tirar { width: auto; margin-left: auto; padding-inline: 14px; border-radius: 999px; font-size: 1rem; }
 
@@ -589,17 +627,47 @@ button { border: 0; font: inherit; cursor: pointer; }
 .compra { width: min(780px, 100% - 32px); }
 .compra-grade { display: grid; }
 .pedido { padding: 28px 24px 24px; }
-.compra h2 { padding-right: 56px; font-size: 1.875rem; font-weight: 850; line-height: 1.1; letter-spacing: -0.02em; }
+.compra h2 { font-size: 1.875rem; font-weight: 850; line-height: 1.1; letter-spacing: -0.02em; }
+.pedido h2 { padding-right: 56px; }
+.pedido .total { margin-top: 8px; }
 
 .resumo { margin: 16px 0; padding: 0; list-style: none; }
 .resumo li { display: flex; justify-content: space-between; gap: 16px; padding-block: 10px; border-bottom: 1px solid var(--neutro); }
+.resumo strong { white-space: nowrap; }
 
 .pagamento { display: grid; justify-items: center; gap: 14px; padding: 28px 24px; background: var(--amarelo); text-align: center; }
-.pagamento .botao { width: 100%; background: var(--tinta); color: var(--papel); }
+.pagamento p { max-width: 32ch; font-size: 0.9375rem; }
+.pagamento .botao { width: 100%; min-height: 52px; background: var(--tinta); color: var(--papel); font-size: 1.125rem; }
+.pagamento .botao:hover { background: var(--azul); }
 
 .pronto { display: grid; justify-items: center; gap: 12px; padding: 56px 28px 40px; text-align: center; }
+.pronto h2:focus { outline: none; box-shadow: none; }
 .pronto p { max-width: 40ch; }
+.pronto .botao { min-height: 52px; margin-top: 8px; padding-inline: 28px; background: var(--amarelo); }
+
+.pronto::before {
+  content: "✓" / "";
+  display: grid;
+  place-items: center;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: var(--cor);
+  font-size: 2.5rem;
+  font-weight: 850;
+}
 
 /* Fundo branco em volta do QR code: a câmera precisa dessa margem para ler. */
 .qr { padding: 14px; border-radius: 20px; background: var(--papel); }
 .qr img { width: 200px; height: 200px; background: var(--neutro); }
+
+@media (min-width: 480px) {
+  .gaveta { border-radius: 28px 0 0 28px; }
+}
+
+@media (min-width: 700px) {
+  .rodape-base { padding-bottom: 20px; }
+  .compra-grade { grid-template-columns: 1.25fr 1fr; }
+  .pedido { padding: 40px 32px; }
+  .pagamento { align-content: center; padding: 72px 32px 32px; }
+}
