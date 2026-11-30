@@ -2,7 +2,7 @@
 
 Catálogo de produtos feito com HTML, CSS e JavaScript puro. Os dados vêm da API pública [DummyJSON](https://dummyjson.com/docs/products).
 
-- **Versão:** 0.4.1 ([histórico](CHANGELOG.md))
+- **Versão:** 0.5.0 ([histórico](CHANGELOG.md))
 - **Site:** https://guisantosss.github.io/ecomerce-senai-v2/
 - **Código:** https://github.com/Guisantosss/ecomerce-senai-v2
 - **Equipe:** G Santos e Amaral
@@ -29,6 +29,8 @@ O trabalho está dividido em epics. Cada epic vira uma versão.
 - Carrossel de destaques que troca sozinho, com botões para avançar, voltar e pausar.
 - Busca por nome, entendendo palavras comuns em português.
 - Vitrine de abertura com produtos na prateleira.
+- Faixa de benefícios com os pilares da loja.
+- Filtro rápido por categoria, com uma cor para cada grupo.
 
 ## Como abrir
 
