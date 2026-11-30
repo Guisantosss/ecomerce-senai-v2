@@ -1,6 +1,10 @@
 # Histórico de versões
 
-## 0.5.0: Epic 05 (26/11/2026)
+## 0.5.1: Correção (30/11/2026)
+
+- Correção: data da versão 0.5.0.
+
+## 0.5.0: Epic 05 (30/11/2026)
 
 - Faixa de benefícios com os pilares da loja (Amaral).
 - Filtro rápido por categoria (Amaral).
