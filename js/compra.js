@@ -74,10 +74,14 @@ function criarResumo(item) {
 
 // Abre a janela de compra com os itens do carrinho ou com um produto só ("Comprar agora").
 function abrirCompra(lista, doCarrinho = false) {
+  const numero = Math.floor(100000 + Math.random() * 900000);
   compraDoCarrinho = doCarrinho;
   $("#resumo").replaceChildren(...lista.map(criarResumo));
   $("#total-compra").textContent = Carrinho.preco(Carrinho.somar(lista));
-  $("#numero").textContent = Math.floor(100000 + Math.random() * 900000);
+  $("#numero").textContent = numero;
+  $("#qr").hidden = false;
+  $("#sem-qr").hidden = true;
+  $("#qrcode").src = QrCode.endereco(Carrinho.resumo(lista, numero));
   $("#pagar").hidden = false;
   $("#pronto").hidden = true;
   janela.close();
@@ -87,6 +91,11 @@ function abrirCompra(lista, doCarrinho = false) {
 
 $("#ver-carrinho").addEventListener("click", abrirCarrinho);
 $("#finalizar").addEventListener("click", () => abrirCompra(itens, true));
+
+$("#qrcode").addEventListener("error", () => {
+  $("#qr").hidden = true;
+  $("#sem-qr").hidden = false;
+});
 
 // A compra feita pelo carrinho esvazia o carrinho. O "Comprar agora" não mexe nele.
 $("#concluir").addEventListener("click", () => {

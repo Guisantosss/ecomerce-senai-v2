@@ -182,7 +182,9 @@
         <p class="total">Total <strong id="total-compra"></strong></p>
       </div>
       <div class="pagamento">
-        <p>O pagamento é simulado: nada é cobrado.</p>
+        <div id="qr" class="qr"><img id="qrcode" alt="QR code com o resumo do pedido" width="200" height="200"></div>
+        <p id="sem-qr" hidden>O QR code não carregou. Confira sua internet e abra a compra de novo.</p>
+        <p>Aponte a câmera do celular para o QR code e veja o resumo do pedido. O pagamento é simulado: nada é cobrado.</p>
         <button type="button" id="concluir" class="botao">Concluir compra</button>
       </div>
     </div>
@@ -257,6 +259,7 @@
   <script src="js/api.js"></script>
   <script src="js/dados.js"></script>
   <script src="js/carrinho.js"></script>
+  <script src="js/qrcode.js"></script>
   <script src="js/app.js"></script>
   <script src="js/compra.js"></script>
   <script src="js/carrossel.js"></script>

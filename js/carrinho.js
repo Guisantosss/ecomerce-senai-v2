@@ -34,6 +34,13 @@ const Carrinho = (() => {
   const somar = (itens) => itens.reduce((soma, i) => soma + i.centavos * i.quantidade, 0);
   const preco = (centavos) => dinheiro.format(centavos / 100);
 
+  // Texto que vai dentro do QR code. Curto, para o QR code ficar fácil de ler pela câmera.
+  function resumo(itens, numero) {
+    const unidades = contar(itens);
+    const palavra = unidades === 1 ? "item" : "itens";
+    return `Gôndola, pedido ${numero}: ${unidades} ${palavra}, total ${preco(somar(itens))}. Pagamento simulado, nada foi cobrado.`;
+  }
+
   // Se o navegador bloquear o armazenamento (como em algumas janelas anônimas), o carrinho só não fica salvo.
   function ler() {
     try {
@@ -52,7 +59,7 @@ const Carrinho = (() => {
     }
   }
 
-  return { item, adicionar, mudar, contar, somar, preco, ler, guardar };
+  return { item, adicionar, mudar, contar, somar, preco, resumo, ler, guardar };
 })();
 
 // Permite usar este arquivo nos testes.
