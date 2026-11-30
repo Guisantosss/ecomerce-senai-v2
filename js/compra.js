@@ -1,9 +1,11 @@
-// Liga o carrinho à tela: botão flutuante, aviso de produto adicionado e gaveta com os itens.
+// Liga o carrinho e a compra à tela: botão flutuante, aviso, gaveta com os itens e janela de compra.
 const gaveta = $("#carrinho");
+const compra = $("#compra");
 const recado = $("#recado");
 const contador = $("#contador");
 let itens = Carrinho.ler();
 let sumirRecado;
+let compraDoCarrinho = false;
 
 function salvar(novos) {
   itens = novos;
@@ -63,7 +65,36 @@ function abrirCarrinho() {
   gaveta.showModal();
 }
 
+function criarResumo(item) {
+  const linha = clonar("#modelo-resumo");
+  $(".nome", linha).textContent = `${item.quantidade}× ${item.nome}`;
+  $(".preco-item", linha).textContent = Carrinho.preco(item.centavos * item.quantidade);
+  return linha;
+}
+
+// Abre a janela de compra com os itens do carrinho ou com um produto só ("Comprar agora").
+function abrirCompra(lista, doCarrinho = false) {
+  compraDoCarrinho = doCarrinho;
+  $("#resumo").replaceChildren(...lista.map(criarResumo));
+  $("#total-compra").textContent = Carrinho.preco(Carrinho.somar(lista));
+  $("#numero").textContent = Math.floor(100000 + Math.random() * 900000);
+  $("#pagar").hidden = false;
+  $("#pronto").hidden = true;
+  janela.close();
+  gaveta.close();
+  compra.showModal();
+}
+
 $("#ver-carrinho").addEventListener("click", abrirCarrinho);
+$("#finalizar").addEventListener("click", () => abrirCompra(itens, true));
+
+// A compra feita pelo carrinho esvazia o carrinho. O "Comprar agora" não mexe nele.
+$("#concluir").addEventListener("click", () => {
+  if (compraDoCarrinho) salvar([]);
+  $("#pagar").hidden = true;
+  $("#pronto").hidden = false;
+  $("#pronto h2").focus();
+});
 contador.addEventListener("animationend", () => contador.classList.remove("pulou"));
 
 // Botões de quantidade. A lista é redesenhada a cada mudança, então o foco volta ao botão equivalente.

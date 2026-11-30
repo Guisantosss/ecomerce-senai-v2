@@ -164,12 +164,33 @@
     <ul id="itens" class="itens"></ul>
     <div id="fechamento" class="fechamento">
       <p class="total">Total <strong id="total"></strong></p>
+      <button type="button" id="finalizar" class="botao finalizar">Finalizar compra</button>
     </div>
   </dialog>
 
-  <dialog id="detalhes" class="detalhes" aria-label="Detalhes do produto" closedby="any">
+  <dialog id="detalhes" class="janela" aria-label="Detalhes do produto" closedby="any">
     <form method="dialog"><button class="fechar" aria-label="Fechar">×</button></form>
     <div id="detalhes-corpo"></div>
+  </dialog>
+
+  <dialog id="compra" class="janela compra" aria-labelledby="compra-titulo" closedby="any">
+    <form method="dialog"><button class="fechar" aria-label="Fechar">×</button></form>
+    <div id="pagar" class="compra-grade">
+      <div class="pedido">
+        <h2 id="compra-titulo">Finalizar compra</h2>
+        <ul id="resumo" class="resumo"></ul>
+        <p class="total">Total <strong id="total-compra"></strong></p>
+      </div>
+      <div class="pagamento">
+        <p>O pagamento é simulado: nada é cobrado.</p>
+        <button type="button" id="concluir" class="botao">Concluir compra</button>
+      </div>
+    </div>
+    <div id="pronto" class="pronto" hidden>
+      <h2 tabindex="-1">Pedido <span id="numero"></span> confirmado</h2>
+      <p>Obrigado pela compra! Como este site é um exercício, nada foi cobrado nem será entregue.</p>
+      <form method="dialog"><button class="botao">Continuar comprando</button></form>
+    </div>
   </dialog>
 
   <template id="modelo-categoria">
@@ -207,6 +228,7 @@
         <p class="codigo"></p>
         <div class="acoes">
           <button type="button" class="botao colocar">Adicionar ao carrinho</button>
+          <button type="button" class="botao comprar">Comprar agora</button>
         </div>
       </div>
     </article>
@@ -226,6 +248,10 @@
         </div>
       </div>
     </li>
+  </template>
+
+  <template id="modelo-resumo">
+    <li><span class="nome"></span><strong class="preco-item"></strong></li>
   </template>
 
   <script src="js/api.js"></script>
