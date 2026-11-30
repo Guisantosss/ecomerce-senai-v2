@@ -1,6 +1,7 @@
 # Teste da API
 
 - **API:** https://dummyjson.com/products
+- **API do QR code:** https://goqr.me/api/ (`api.qrserver.com`)
 - **Como repetir:** `npm test` (precisa de Node 22 ou mais novo e de internet)
 
 ## Por que a DummyJSON
@@ -20,6 +21,7 @@
 | Por categoria | `/products/category/laptops?limit=20` |
 | Por código | `/products/1` |
 | Lista de categorias (só no teste) | `/products/category-list` |
+| QR code do pedido | `api.qrserver.com/v1/create-qr-code/?data=…&size=400x400` |
 
 ## Casos testados
 
@@ -38,5 +40,9 @@
 | API manda 30 produtos | Site usa 20 |
 | Sem internet | Mensagem de erro clara |
 | API lenta demais | Mensagem própria |
+| Resumo do pedido | Número, itens, total e aviso de simulação |
+| Texto com acento e símbolo no QR code | Chega inteiro na API |
+| API do QR code | Devolve uma imagem PNG |
+| Regras do carrinho (somar, estoque, tirar) | Ver `tests/carrinho.test.js` |
 
-Os testes de tradução, limite forçado, falta de internet e lentidão rodam sem internet. Os outros chamam a API de verdade.
+Os testes de tradução, limite forçado, falta de internet, lentidão, carrinho e resumo do pedido rodam sem internet. Os outros chamam a API de verdade.
