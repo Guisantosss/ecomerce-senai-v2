@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contato: Gôndola</title>
+  <meta name="description" content="Fale com a Gôndola: mensagem, telefone, horário de atendimento, redes sociais e endereço.">
+  <link rel="icon" href="img/icone.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..900&display=swap">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="largura">
+      <div class="barra">
+        <a class="logo" href="index.html">Gôndola</a>
+        <nav aria-label="Principal">
+          <a href="index.html#produtos">Produtos</a>
+          <a href="contato.html" aria-current="page">Contato</a>
+        </nav>
+      </div>
+      <div class="topo-grade">
+        <div class="chamada">
+          <h1>Fale com a gente.</h1>
+          <p class="subtitulo">Dúvida sobre um produto, troca ou sugestão: a resposta chega em até 1 dia útil.</p>
+        </div>
+        <div class="banner-contato" data-cor="ceu">
+          <div class="arco"><img src="img/fone.webp" alt="" width="392" height="440"></div>
+          <p class="balao" aria-hidden="true">Meu pedido chega quando?</p>
+          <p class="balao loja" aria-hidden="true">Amanhã, até as 18h!</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="largura contato">
+    <section aria-labelledby="mensagem-titulo">
+      <h2 id="mensagem-titulo">Mande uma mensagem</h2>
+      <form id="formulario-contato" class="formulario">
+        <label for="nome">Nome</label>
+        <input id="nome" name="nome" autocomplete="name" required minlength="2" maxlength="80" pattern=".*\S.*">
+        <label for="email">E-mail</label>
+        <input id="email" name="email" type="email" autocomplete="email" required maxlength="120">
+        <label for="assunto">Assunto</label>
+        <select id="assunto" name="assunto" required>
+          <option value="">Escolha um assunto</option>
+          <option>Dúvida sobre um produto</option>
+          <option>Acompanhar um pedido</option>
+          <option>Troca ou devolução</option>
+          <option>Sugestão ou elogio</option>
+        </select>
+        <label for="texto">Mensagem</label>
+        <textarea id="texto" name="texto" rows="6" required minlength="10" maxlength="1000"></textarea>
+        <button type="submit" class="botao enviar">Enviar mensagem</button>
+        <p class="nota">Este site é um exercício: a mensagem não sai do seu navegador.</p>
+      </form>
+      <div id="enviado" class="enviado" data-cor="verde" tabindex="-1" hidden>
+        <h3>Recebemos sua mensagem, <span id="quem"></span>!</h3>
+        <p>Numa loja de verdade, a resposta iria para <strong id="para"></strong> em até 1 dia útil. Aqui, nada foi enviado.</p>
+        <button type="button" id="outra" class="botao">Escrever outra mensagem</button>
+      </div>
+    </section>
+
+    <div class="contatos">
+      <section class="bloco" data-cor="ceu" aria-labelledby="atendimento-titulo">
+        <h2 id="atendimento-titulo">Atendimento</h2>
+        <dl class="dados">
+          <div><dt>Telefone</dt><dd>(11) 0000-0000</dd></div>
+          <div><dt>E-mail</dt><dd>contato@gondola.example</dd></div>
+        </dl>
+      </section>
+
+      <section class="bloco" data-cor="mel" aria-labelledby="horario-titulo">
+        <h2 id="horario-titulo">Horário de atendimento</h2>
+        <dl class="dados">
+          <div><dt>Segunda a sexta</dt><dd>8h às 20h</dd></div>
+          <div><dt>Sábado</dt><dd>9h às 14h</dd></div>
+          <div><dt>Domingo e feriados</dt><dd>Fechado</dd></div>
+        </dl>
+      </section>
+
+      <section class="bloco" data-cor="rosa" aria-labelledby="redes-titulo">
+        <h2 id="redes-titulo">Redes sociais</h2>
+        <ul class="redes">
+          <li><a href="https://www.instagram.com/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a></li>
+          <li><a href="https://www.facebook.com/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M15 8h-1.5a2.5 2.5 0 0 0-2.5 2.5V21M8.5 13h6"/></svg>Facebook</a></li>
+          <li><a href="https://www.youtube.com/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>YouTube</a></li>
+        </ul>
+      </section>
+    </div>
+
+    <section class="local" data-cor="verde" aria-labelledby="local-titulo">
+      <div>
+        <h2 id="local-titulo">Onde estamos</h2>
+        <p class="endereco">Avenida Paulista, Bela Vista<br>São Paulo, SP</p>
+        <p class="nota">Loja fictícia: o endereço é só um exemplo.</p>
+        <a class="botao" href="https://www.openstreetmap.org/?mlat=-23.5614&amp;mlon=-46.6559#map=17/-23.5614/-46.6559">Abrir no mapa</a>
+      </div>
+      <iframe class="mapa" title="Mapa com a localização da loja na Avenida Paulista" src="https://www.openstreetmap.org/export/embed.html?bbox=-46.6620%2C-23.5655%2C-46.6498%2C-23.5573&amp;layer=mapnik&amp;marker=-23.5614%2C-46.6559" loading="lazy"></iframe>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="largura rodape-grade">
+      <div>
+        <p class="logo">Gôndola</p>
+        <p>Catálogo de estudo feito com HTML, CSS e JavaScript puro.</p>
+      </div>
+      <div>
+        <h2>Loja</h2>
+        <ul>
+          <li><a href="index.html#produtos">Produtos</a></li>
+          <li><a href="contato.html">Contato</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Projeto</h2>
+        <ul>
+          <li><a href="https://github.com/Guisantosss/ecomerce-senai-v2">Código no GitHub</a></li>
+          <li><a href="https://dummyjson.com/docs/products">API DummyJSON</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Equipe</h2>
+        <ul>
+          <li>G Santos</li>
+          <li>Amaral</li>
+        </ul>
+      </div>
+    </div>
+    <div class="largura rodape-base">
+      <p>Produtos fictícios, com preços em dólar. Site na versão 0.8.0.</p>
+    </div>
+  </footer>
+
+  <script src="js/contato.js"></script>
+</body>
+</html>
