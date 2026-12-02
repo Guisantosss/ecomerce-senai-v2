@@ -73,6 +73,9 @@ button { border: 0; font: inherit; cursor: pointer; }
 
 .botao:hover { background: var(--azul); color: var(--papel); }
 
+/* Link com cara de botão. */
+a.botao { display: inline-flex; align-items: center; text-decoration: none; }
+
 @media (min-width: 700px) {
   :root { --borda: 28px; }
 }
@@ -678,4 +681,113 @@ html:has(dialog[open]) { overflow: hidden; }
   .compra-grade { grid-template-columns: 1.25fr 1fr; }
   .pedido { padding: 40px 32px; }
   .pagamento { align-content: center; padding: 72px 32px 32px; }
+}
+
+/* Página de contato */
+
+.subtitulo { max-width: 34ch; margin-top: 16px; color: #dfe3ff; font-size: 1.25rem; }
+
+/* Banner: o fone num arco, como na vitrine, e uma conversa entre cliente e loja. */
+.banner-contato { position: relative; height: 220px; }
+
+.arco {
+  display: flex;
+  position: absolute;
+  inset: 0 16%;
+  align-items: flex-end;
+  justify-content: center;
+  border-radius: 999px 999px 0 0;
+  background: var(--cor);
+}
+
+.arco img { width: auto; height: 76%; }
+
+.balao {
+  position: absolute;
+  top: 8%;
+  left: 0;
+  max-width: 60%;
+  padding: 10px 16px;
+  border-radius: 20px 20px 20px 4px;
+  background: var(--papel);
+  color: var(--tinta);
+  font-weight: 700;
+  line-height: 1.25;
+  box-shadow: 0 8px 24px rgb(12 20 69 / 0.25);
+  animation: aparecer 0.4s ease-out 0.3s backwards;
+}
+
+.balao.loja { top: 42%; right: 0; left: auto; border-radius: 20px 20px 4px; background: var(--amarelo); animation-delay: 1s; }
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(12px) scale(0.9); }
+}
+
+.contato { display: grid; gap: 32px; margin-top: 40px; }
+.contato h2 { font-size: 1.75rem; font-weight: 850; line-height: 1.1; letter-spacing: -0.02em; }
+
+.formulario { display: grid; gap: 6px; margin-top: 12px; }
+.formulario label { margin-top: 10px; font-weight: 700; }
+
+.formulario :is(input, select, textarea) {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background: var(--neutro);
+  color: var(--tinta);
+  font: inherit;
+}
+
+.formulario textarea { resize: vertical; }
+.formulario :is(input, select, textarea):focus { background: var(--papel); }
+.formulario :user-invalid { border-color: var(--oferta); }
+
+.enviar { justify-self: start; min-height: 52px; margin-top: 16px; padding-inline: 28px; background: var(--amarelo); font-size: 1.125rem; }
+.nota { color: var(--suave); font-size: 0.9375rem; }
+
+.enviado { display: grid; justify-items: start; gap: 10px; margin-top: 16px; padding: 28px; border-radius: 24px; background: var(--cor); }
+.enviado h3 { font-size: 1.5rem; font-weight: 800; line-height: 1.2; }
+.enviado .botao { background: var(--papel); }
+.enviado:focus { outline: none; }
+
+.contatos { display: grid; align-content: start; gap: 14px; }
+.bloco { padding: 22px 24px; border-radius: 24px; background: var(--cor); }
+.contato .bloco h2 { margin-bottom: 6px; font-size: 1.25rem; }
+
+.dados { margin: 0; }
+.dados div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; padding-block: 6px; }
+.dados div + div { border-top: 1px solid rgb(12 20 69 / 0.12); }
+.dados dd { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
+
+.redes { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 0; padding: 0; list-style: none; }
+
+.redes a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 16px 8px 12px;
+  border-radius: 999px;
+  background: var(--papel);
+  color: var(--tinta);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.redes a:hover { background: var(--tinta); color: var(--papel); }
+.redes svg { width: 22px; height: 22px; }
+
+.local { display: grid; grid-column: 1 / -1; gap: 20px; padding: 24px; border-radius: 28px; background: var(--cor); }
+.endereco { margin-block: 10px 4px; font-size: 1.25rem; font-weight: 700; }
+.local .botao { margin-top: 16px; background: var(--tinta); color: var(--papel); }
+.local .botao:hover { background: var(--azul); }
+.mapa { width: 100%; height: 300px; border: 0; border-radius: 20px; background: var(--papel); }
+
+@media (min-width: 1000px) {
+  .banner-contato { height: 360px; }
+  .contato { grid-template-columns: 1.4fr 1fr; gap: 48px; margin-top: 64px; }
+  .local { grid-template-columns: 1fr 2fr; align-items: center; gap: 32px; padding: 32px; }
+  .mapa { height: 380px; }
 }
