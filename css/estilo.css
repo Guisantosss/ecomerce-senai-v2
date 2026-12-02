@@ -563,6 +563,7 @@ html:has(dialog[open]) { overflow: hidden; }
 
 .acoes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
 .acoes .botao { flex: 1 1 180px; min-height: 52px; }
+.acoes form { display: contents; }
 .ficha .colocar { background: var(--tinta); color: var(--papel); }
 .ficha .colocar:hover { background: var(--azul); }
 .comprar { background: var(--amarelo); }
@@ -616,7 +617,9 @@ html:has(dialog[open]) { overflow: hidden; }
 .numero { min-width: 2.5ch; font-weight: 700; text-align: center; }
 .quantidade .tirar { width: auto; margin-left: auto; padding-inline: 14px; border-radius: 999px; font-size: 1rem; }
 
-.fechamento { padding: 16px 24px 24px; border-top: 1px solid var(--neutro); }
+.fechamento { padding: 16px 24px 0; border-top: 1px solid var(--neutro); }
+.voltar { padding: 10px 24px 24px; }
+.voltar .botao { width: 100%; min-height: 52px; }
 .total { display: flex; align-items: baseline; justify-content: space-between; font-size: 1.125rem; font-weight: 650; }
 .total strong { font-size: 1.75rem; font-weight: 850; letter-spacing: -0.02em; }
 
