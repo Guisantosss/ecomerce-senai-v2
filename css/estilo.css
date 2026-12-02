@@ -83,9 +83,10 @@ button { border: 0; font: inherit; cursor: pointer; }
 .topo :focus-visible { outline-color: var(--amarelo); box-shadow: none; }
 
 .barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; padding-block: 16px; }
-.barra nav { display: flex; gap: 2px; margin-right: -10px; }
+.barra nav { display: flex; flex-wrap: wrap; gap: 2px; margin-right: -10px; }
+.barra .logo { color: var(--papel); text-decoration: none; }
 
-.barra a {
+.barra nav a {
   padding: 8px 10px;
   border-radius: 999px;
   color: var(--papel);
@@ -93,7 +94,9 @@ button { border: 0; font: inherit; cursor: pointer; }
   text-decoration: none;
 }
 
-.barra a:hover { background: rgb(255 255 255 / 0.16); }
+.barra nav a:hover { background: rgb(255 255 255 / 0.16); }
+.barra nav [aria-current="page"] { background: var(--amarelo); color: var(--tinta); }
+.barra nav [aria-current="page"]:hover { background: var(--amarelo); }
 
 .topo-grade { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
 .chamada { padding-top: 16px; }
@@ -183,7 +186,7 @@ button { border: 0; font: inherit; cursor: pointer; }
 @media (min-width: 700px) {
   .barra { padding-block: 24px; }
   .barra nav { margin-right: -16px; }
-  .barra a { padding-inline: 16px; }
+  .barra nav a { padding-inline: 16px; }
   .chamada { padding-top: 24px; }
 }
 
@@ -355,7 +358,8 @@ button { border: 0; font: inherit; cursor: pointer; }
 
 .rodape { margin-top: 64px; background: var(--tinta); color: var(--papel); }
 .rodape :focus-visible { outline-color: var(--amarelo); box-shadow: none; }
-.rodape-grade { display: grid; gap: 28px; padding-block: 40px 32px; }
+.rodape-grade { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; padding-block: 40px 32px; }
+.rodape-grade > :first-child { grid-column: 1 / -1; }
 .rodape h2 { margin-bottom: 8px; color: var(--amarelo); font-size: 1rem; font-weight: 700; }
 .rodape ul { margin: 0; padding: 0; list-style: none; }
 .rodape li + li { margin-top: 4px; }
@@ -365,7 +369,8 @@ button { border: 0; font: inherit; cursor: pointer; }
 
 @media (min-width: 700px) {
   .rodape { margin-top: 96px; }
-  .rodape-grade { grid-template-columns: 2fr 1fr 1fr; padding-block: 56px 40px; }
+  .rodape-grade { grid-template-columns: 2fr repeat(3, 1fr); padding-block: 56px 40px; }
+  .rodape-grade > :first-child { grid-column: auto; }
 }
 
 /* Avisos */
