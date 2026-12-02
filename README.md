@@ -2,7 +2,7 @@
 
 Catálogo de produtos feito com HTML, CSS e JavaScript puro. Os produtos vêm da API pública [DummyJSON](https://dummyjson.com/docs/products) e o QR code da compra, da API [goQR](https://goqr.me/api/).
 
-- **Versão:** 0.7.0 ([histórico](CHANGELOG.md))
+- **Versão:** 0.8.0 ([histórico](CHANGELOG.md))
 - **Site:** https://guisantosss.github.io/ecomerce-senai-v2/
 - **Código:** https://github.com/Guisantosss/ecomerce-senai-v2
 - **Equipe:** G Santos e Amaral
@@ -18,7 +18,7 @@ O trabalho está dividido em epics, que o professor publica como issues. Cada en
 | 03 | Cabeçalho e rodapé | 0.3.0 |
 | 04 | Carrossel, busca e impacto visual | 0.4.0 |
 | 05 | Faixa de benefícios e filtro por categoria | 0.5.0 |
-| 06 | Página de contato | A fazer |
+| 06 | Página de contato | 0.8.0 |
 | 07 | Página sobre nós | A fazer |
 | 08 | Carrinho, modal de compra, QR code e botões da compra | 0.6.0 e 0.7.0 |
 
@@ -37,6 +37,8 @@ O trabalho está dividido em epics, que o professor publica como issues. Cada en
 - Carrinho de compra: adiciona, muda a quantidade, tira e soma o total. Fica salvo no navegador.
 - Janela de compra com o resumo do pedido e um QR code com o número e o total.
 - Botões Adicionar ao carrinho, Finalizar a compra e Continuar comprando no produto e no carrinho.
+- Página de contato com formulário de mensagem, telefone, horário de atendimento, redes sociais e mapa.
+- Menu e rodapé iguais em todas as páginas.
 
 ## Como abrir
 
@@ -52,7 +54,8 @@ Com Node 22 ou mais novo, rode `npm test`. Os casos estão em [docs/teste-da-api
 
 | Arquivo | Função |
 |---|---|
-| `index.html` | Estrutura da página |
+| `index.html` | Página inicial: vitrine, produtos e carrinho |
+| `contato.html` | Página de contato |
 | `css/estilo.css` | Visual |
 | `js/api.js` | Consultas à API e limite de 20 produtos |
 | `js/dados.js` | Categorias, cores e palavras em português |
@@ -60,9 +63,10 @@ Com Node 22 ou mais novo, rode `npm test`. Os casos estão em [docs/teste-da-api
 | `js/qrcode.js` | Endereço do QR code na API goQR |
 | `js/app.js` | Cards, busca e detalhes |
 | `js/compra.js` | Gaveta do carrinho e janela de compra |
+| `js/contato.js` | Formulário de contato |
 | `js/carrossel.js` | Carrossel de destaques |
 | `img/` | Fotos da vitrine e do carrossel |
-| `tests/` | Testes da API, do carrinho e do QR code |
+| `tests/` | Testes da API, do carrinho, do QR code e das páginas |
 | `docs/git-flow.md` | Como a equipe usa as branches |
 | `docs/teste-da-api.md` | Teste da API |
 
@@ -74,4 +78,5 @@ O projeto usa git-flow. Leia [docs/git-flow.md](docs/git-flow.md) antes do prime
 
 - Os produtos vêm em inglês e com preços em dólar, como a API envia.
 - A compra é simulada: nada é cobrado nem entregue.
+- O formulário de contato é simulado: a mensagem não sai do navegador.
 - A busca entende só as palavras em português listadas em `js/dados.js`.
