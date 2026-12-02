@@ -1,5 +1,11 @@
 # Histórico de versões
 
+## 0.8.0: Epic 06 (02/12/2026)
+
+- Página de contato com banner, formulário de mensagem, dados da loja, horário de atendimento, redes sociais e mapa.
+- Menu e rodapé iguais em todas as páginas, com links entre elas.
+- Teste que confere menu, rodapé e links de todas as páginas.
+
 ## 0.7.0: Epic 08 (02/12/2026)
 
 - Três botões no produto e no carrinho: Adicionar ao carrinho, Finalizar a compra e Continuar comprando.
