@@ -72,7 +72,7 @@ function criarResumo(item) {
   return linha;
 }
 
-// Abre a janela de compra com os itens do carrinho ou com um produto só ("Comprar agora").
+// Abre a janela de compra com os itens do carrinho ou com um produto só ("Finalizar a compra" nos detalhes).
 function abrirCompra(lista, doCarrinho = false) {
   const numero = Math.floor(100000 + Math.random() * 900000);
   compraDoCarrinho = doCarrinho;
@@ -97,7 +97,7 @@ $("#qrcode").addEventListener("error", () => {
   $("#sem-qr").hidden = false;
 });
 
-// A compra feita pelo carrinho esvazia o carrinho. O "Comprar agora" não mexe nele.
+// A compra feita pelo carrinho esvazia o carrinho. O botão dos detalhes compra só aquele produto e não mexe no carrinho.
 $("#concluir").addEventListener("click", () => {
   if (compraDoCarrinho) salvar([]);
   $("#pagar").hidden = true;
