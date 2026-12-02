@@ -164,8 +164,9 @@
     <ul id="itens" class="itens"></ul>
     <div id="fechamento" class="fechamento">
       <p class="total">Total <strong id="total"></strong></p>
-      <button type="button" id="finalizar" class="botao finalizar">Finalizar compra</button>
+      <button type="button" id="finalizar" class="botao finalizar">Finalizar a compra</button>
     </div>
+    <form method="dialog" class="voltar"><button class="botao">Continuar comprando</button></form>
   </dialog>
 
   <dialog id="detalhes" class="janela" aria-label="Detalhes do produto" closedby="any">
@@ -177,7 +178,7 @@
     <form method="dialog"><button class="fechar" aria-label="Fechar">×</button></form>
     <div id="pagar" class="compra-grade">
       <div class="pedido">
-        <h2 id="compra-titulo">Finalizar compra</h2>
+        <h2 id="compra-titulo">Finalizar a compra</h2>
         <ul id="resumo" class="resumo"></ul>
         <p class="total">Total <strong id="total-compra"></strong></p>
       </div>
@@ -230,7 +231,8 @@
         <p class="codigo"></p>
         <div class="acoes">
           <button type="button" class="botao colocar">Adicionar ao carrinho</button>
-          <button type="button" class="botao comprar">Comprar agora</button>
+          <button type="button" class="botao comprar">Finalizar a compra</button>
+          <form method="dialog"><button class="botao">Continuar comprando</button></form>
         </div>
       </div>
     </article>
