@@ -50,7 +50,7 @@ A última linha atualiza o site. Espere de 1 a 3 minutos.
 
 ## Número da versão
 
-O formato é `maior.menor.correção`. Cada epic sobe o número do meio: o Epic 01 é a 0.1.0, o Epic 02 é a 0.2.0, e assim por diante. Uma correção depois do lançamento sobe o último número, como 0.2.1.
+O formato é `maior.menor.correção`. Cada entrega de epic sobe o número do meio, na ordem em que fica pronta. Até o Epic 05, o número do epic e o da versão são iguais. O Epic 08 saiu antes dos Epics 06 e 07, então a tabela do README mostra qual versão tem cada epic. Uma correção depois do lançamento sobe o último número, como 0.2.1.
 
 ## Mensagens de commit
 

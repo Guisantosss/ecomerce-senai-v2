@@ -1,6 +1,11 @@
 # Histórico de versões
 
-## 0.6.0: Epic 06 (30/11/2026)
+## 0.7.0: Epic 08 (02/12/2026)
+
+- Três botões no produto e no carrinho: Adicionar ao carrinho, Finalizar a compra e Continuar comprando.
+- Correção: a versão 0.6.0 era a primeira parte do Epic 08, não o Epic 06.
+
+## 0.6.0: Epic 08, primeira parte (30/11/2026)
 
 - Carrinho de compra, que fica salvo no navegador.
 - Janela de compra, com o resumo do pedido e o botão Comprar agora nos detalhes.

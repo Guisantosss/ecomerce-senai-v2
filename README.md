@@ -2,23 +2,25 @@
 
 Catálogo de produtos feito com HTML, CSS e JavaScript puro. Os produtos vêm da API pública [DummyJSON](https://dummyjson.com/docs/products) e o QR code da compra, da API [goQR](https://goqr.me/api/).
 
-- **Versão:** 0.6.0 ([histórico](CHANGELOG.md))
+- **Versão:** 0.7.0 ([histórico](CHANGELOG.md))
 - **Site:** https://guisantosss.github.io/ecomerce-senai-v2/
 - **Código:** https://github.com/Guisantosss/ecomerce-senai-v2
 - **Equipe:** G Santos e Amaral
 
 ## Etapas
 
-O trabalho está dividido em epics. Cada epic vira uma versão.
+O trabalho está dividido em epics, que o professor publica como issues. Cada entrega vira uma versão.
 
-| Epic | Entrega |
-|---|---|
-| 01 | Documentação, git-flow e equipe |
-| 02 | Teste da API, cards dos produtos e limite de 20 |
-| 03 | Cabeçalho e rodapé |
-| 04 | Carrossel, busca e impacto visual |
-| 05 | Faixa de benefícios e filtro por categoria |
-| 06 | Carrinho, janela de compra e QR code |
+| Epic | Entrega | Versão |
+|---|---|---|
+| 01 | Documentação, git-flow e equipe | 0.1.0 |
+| 02 | Teste da API, cards dos produtos e limite de 20 | 0.2.0 |
+| 03 | Cabeçalho e rodapé | 0.3.0 |
+| 04 | Carrossel, busca e impacto visual | 0.4.0 |
+| 05 | Faixa de benefícios e filtro por categoria | 0.5.0 |
+| 06 | Página de contato | A fazer |
+| 07 | Página sobre nós | A fazer |
+| 08 | Carrinho, modal de compra, QR code e botões da compra | 0.6.0 e 0.7.0 |
 
 ## O que o site faz
 
@@ -34,6 +36,7 @@ O trabalho está dividido em epics. Cada epic vira uma versão.
 - Filtro rápido por categoria, com uma cor para cada grupo.
 - Carrinho de compra: adiciona, muda a quantidade, tira e soma o total. Fica salvo no navegador.
 - Janela de compra com o resumo do pedido e um QR code com o número e o total.
+- Botões Adicionar ao carrinho, Finalizar a compra e Continuar comprando no produto e no carrinho.
 
 ## Como abrir
 
