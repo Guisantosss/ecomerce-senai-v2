@@ -12,35 +12,37 @@
   <link rel="stylesheet" href="css/estilo.css">
 </head>
 <body>
-  <header class="topo">
-    <div class="largura">
-      <div class="barra">
-        <a class="logo" href="index.html">Gôndola</a>
-        <nav aria-label="Principal">
-          <a href="index.html#produtos">Produtos</a>
-          <a href="contato.html">Contato</a>
-        </nav>
-      </div>
-      <div class="topo-grade">
-        <div class="chamada">
-          <h1>Do batom ao sofá, tudo na mesma prateleira.</h1>
-          <form id="busca" class="busca" role="search" autocomplete="off">
-            <label class="so-leitor" for="termo">Buscar produto</label>
-            <input id="termo" name="termo" type="search" placeholder="Celular, perfume, relógio">
-            <button type="submit">Buscar</button>
-          </form>
-        </div>
-        <div class="nichos">
-          <button type="button" class="nicho" data-cor="rosa" data-busca="maquiagem" aria-label="Ver maquiagem"><img src="img/batom.webp" alt="" width="226" height="440"></button>
-          <button type="button" class="nicho" data-cor="mel" data-busca="móveis" aria-label="Ver móveis"><img src="img/cadeira.webp" alt="" width="294" height="440"></button>
-          <button type="button" class="nicho" data-cor="verde" data-busca="mercado" aria-label="Ver mercado"><img src="img/suco.webp" alt="" width="145" height="440"></button>
-          <button type="button" class="nicho" data-cor="ceu" data-busca="acessórios" aria-label="Ver acessórios para celular"><img src="img/fone.webp" alt="" width="392" height="440"></button>
-        </div>
-      </div>
+  <header class="cabecalho">
+    <div class="largura barra">
+      <a class="logo" href="index.html"><svg class="emblema" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#fff"/><path d="M8 24V15a8 8 0 0 1 16 0v9z" fill="#1f35e0"/><path d="M4 24h24v3H4z" fill="#ffcb1f"/></svg>Gôndola</a>
+      <nav aria-label="Principal">
+        <a href="index.html#produtos">Produtos</a>
+        <a href="contato.html">Contato</a>
+      </nav>
     </div>
   </header>
 
-  <section id="destaques" class="carrossel largura" aria-roledescription="carrossel" aria-label="Destaques">
+  <section class="topo">
+    <div class="largura topo-grade">
+      <div class="chamada">
+        <h1>Do batom ao sofá, tudo na mesma prateleira.</h1>
+        <form id="busca" class="busca" role="search" autocomplete="off">
+          <label class="so-leitor" for="termo">Buscar produto</label>
+          <input id="termo" name="termo" type="search" placeholder="Celular, perfume, relógio">
+          <button type="submit">Buscar</button>
+        </form>
+      </div>
+      <div class="nichos">
+        <button type="button" class="nicho" data-cor="rosa" data-busca="maquiagem" aria-label="Ver maquiagem"><img src="img/batom.webp" alt="" width="226" height="440"></button>
+        <button type="button" class="nicho" data-cor="mel" data-busca="móveis" aria-label="Ver móveis"><img src="img/cadeira.webp" alt="" width="294" height="440"></button>
+        <button type="button" class="nicho" data-cor="verde" data-busca="mercado" aria-label="Ver mercado"><img src="img/suco.webp" alt="" width="145" height="440"></button>
+        <button type="button" class="nicho" data-cor="ceu" data-busca="acessórios" aria-label="Ver acessórios para celular"><img src="img/fone.webp" alt="" width="392" height="440"></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="destaques" class="carrossel largura" aria-roledescription="carrossel" aria-labelledby="destaques-titulo">
+    <h2 id="destaques-titulo" class="titulo-secao">Destaques da semana</h2>
     <div class="slides">
       <article class="slide" data-cor="lilas" aria-label="1 de 4">
         <div class="slide-texto">
@@ -90,15 +92,16 @@
 
   <section class="beneficios largura" aria-label="Por que comprar na Gôndola">
     <ul>
-      <li data-cor="verde"><strong>Entrega rápida</strong><span>Seu pedido chega em poucos dias.</span></li>
-      <li data-cor="ceu"><strong>Pagamento seguro</strong><span>Seus dados ficam protegidos.</span></li>
-      <li data-cor="mel"><strong>Troca fácil</strong><span>Até 7 dias para trocar.</span></li>
-      <li data-cor="rosa"><strong>Atendimento humano</strong><span>Gente de verdade para ajudar.</span></li>
+      <li><span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h12v10H2zM14 10h4l4 3v3h-8z"/><circle cx="6.5" cy="17.5" r="2"/><circle cx="17.5" cy="17.5" r="2"/></svg></span><strong>Entrega rápida</strong><span>Seu pedido chega em poucos dias.</span></li>
+      <li><span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><strong>Pagamento seguro</strong><span>Seus dados ficam protegidos.</span></li>
+      <li><span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 3v5h5M4 13a8 8 0 0 0 14.3 4.9L20 16M20 21v-5h-5"/></svg></span><strong>Troca fácil</strong><span>Até 7 dias para trocar.</span></li>
+      <li><span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H10l-6 4z"/><path d="M8 10h8"/></svg></span><strong>Atendimento humano</strong><span>Gente de verdade para ajudar.</span></li>
     </ul>
   </section>
-  
+
   <main id="produtos" class="largura">
-     <fieldset id="categorias" class="categorias">
+    <h2 class="titulo-secao">Na prateleira hoje</h2>
+    <fieldset id="categorias" class="categorias">
       <legend class="so-leitor">Categoria</legend>
       <label class="categoria"><input id="cat-tudo" type="radio" name="categoria" value="" form="busca" checked><span>Tudo</span></label>
     </fieldset>
@@ -124,7 +127,7 @@
   <footer class="rodape">
     <div class="largura rodape-grade">
       <div>
-        <p class="logo">Gôndola</p>
+        <p class="logo"><svg class="emblema" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#fff"/><path d="M8 24V15a8 8 0 0 1 16 0v9z" fill="#1f35e0"/><path d="M4 24h24v3H4z" fill="#ffcb1f"/></svg>Gôndola</p>
         <p>Catálogo de estudo feito com HTML, CSS e JavaScript puro.</p>
       </div>
       <div>
