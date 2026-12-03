@@ -21,9 +21,9 @@ test("o site tem mais de uma página", () => {
   assert.ok(paginas.includes("index.html") && paginas.length > 1);
 });
 
-test("todas as páginas têm o mesmo menu", () => {
-  const modelo = trecho("index.html", '<div class="barra">', "</nav>");
-  for (const pagina of paginas) assert.equal(trecho(pagina, '<div class="barra">', "</nav>"), modelo, pagina);
+test("todas as páginas têm o mesmo cabeçalho", () => {
+  const modelo = trecho("index.html", '<header class="cabecalho">', "</header>");
+  for (const pagina of paginas) assert.equal(trecho(pagina, '<header class="cabecalho">', "</header>"), modelo, pagina);
 });
 
 test("todas as páginas têm o mesmo rodapé", () => {
