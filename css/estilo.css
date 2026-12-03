@@ -825,3 +825,20 @@ html:has(dialog[open]) { overflow: hidden; }
   .local { grid-template-columns: 1fr 2fr; align-items: center; gap: 32px; padding: 32px; }
   .mapa { height: 380px; }
 }
+
+/* Página sobre nós */
+
+.sobre { margin-top: 48px; }
+.sobre > section + section { margin-top: 64px; }
+.historia p { max-width: 62ch; margin-top: 12px; font-size: 1.125rem; }
+
+.pilares, .equipe { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.pilares { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.pilares li { padding: 24px; border-radius: 24px; border-bottom: 10px solid var(--amarelo); background: var(--cor); }
+.pilares h3 { margin: 0 0 6px; font-size: 1.375rem; font-weight: 850; letter-spacing: -0.01em; }
+
+.equipe { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.equipe li { display: flex; align-items: center; gap: 16px; padding: 16px; border-radius: 24px; background: var(--neutro); }
+.equipe img { flex: none; width: 96px; height: 96px; border-radius: 50%; object-fit: cover; }
+.equipe p { color: var(--suave); }
+.equipe strong { display: block; color: var(--tinta); font-size: 1.25rem; }
