@@ -1,8 +1,8 @@
 # Gôndola
 
-Catálogo de produtos feito com HTML, CSS e JavaScript puro. Os produtos vêm da API pública [DummyJSON](https://dummyjson.com/docs/products), o QR code da compra vem da API [goQR](https://goqr.me/api/) e os gráficos usam o [Chart.js](https://www.chartjs.org/).
+Catálogo de produtos feito com HTML, CSS e JavaScript puro. Os produtos vêm da API pública [DummyJSON](https://dummyjson.com/docs/products), o QR code da compra vem da API [goQR](https://goqr.me/api/) e os gráficos usam o [Chart.js](https://www.chartjs.org/) e o mapa usa o [Leaflet](https://leafletjs.com/) com o OpenStreetMap.
 
-- **Versão:** 0.10.0 ([histórico](CHANGELOG.md))
+- **Versão:** 0.11.0 ([histórico](CHANGELOG.md))
 - **Site:** https://guisantosss.github.io/ecomerce-senai-v2/
 - **Código:** https://github.com/Guisantosss/ecomerce-senai-v2
 - **Equipe:** G Santos e Amaral
@@ -22,7 +22,7 @@ O trabalho está dividido em epics, que o professor publica como issues. Cada en
 | 07 | Página sobre nós e visual novo | 0.9.0 |
 | 08 | Carrinho, modal de compra, QR code e botões da compra | 0.6.0 e 0.7.0 |
 | 09 | Gráficos dos produtos | 0.10.0 |
-| 10 | Login, frete e mapa com Leaflet | A fazer |
+| 10 | Login, frete e mapa com Leaflet | 0.11.0 |
 
 ## O que o site faz
 
@@ -43,6 +43,9 @@ O trabalho está dividido em epics, que o professor publica como issues. Cada en
 - Menu e rodapé iguais em todas as páginas.
 - Página sobre nós com a história, os pilares e a equipe.
 - Gráficos com a quantidade, o preço médio e a nota média de cada categoria.
+- Login de exercício pelo botão com o emblema da loja.
+- Cálculo do frete pela localização do navegador ou pelo estado.
+- Mapa das lojas com Leaflet e pinos com o emblema da loja.
 
 ## Como abrir
 
@@ -64,15 +67,20 @@ Com Node 22 ou mais novo, rode `npm test`. Os casos estão em [docs/teste-da-api
 | `css/estilo.css` | Visual |
 | `js/api.js` | Consultas à API e limite de 20 produtos |
 | `js/dados.js` | Categorias, cores e palavras em português |
+| `js/entrega.js` | Lojas, estados e cálculo do frete |
+| `js/conta.js` | Regras da conta de exercício |
 | `js/carrinho.js` | Regras do carrinho: somar, respeitar o estoque e guardar |
 | `js/qrcode.js` | Endereço do QR code na API goQR |
 | `js/app.js` | Cards, busca e detalhes |
 | `js/compra.js` | Gaveta do carrinho e janela de compra |
 | `js/contato.js` | Formulário de contato |
 | `js/graficos.js` | Modal de gráficos |
+| `js/frete.js` | Modal do frete |
+| `js/mapa.js` | Mapa das lojas |
+| `js/login.js` | Tela de login |
 | `js/carrossel.js` | Carrossel de destaques |
 | `img/` | Fotos da vitrine, do carrossel e da equipe |
-| `tests/` | Testes da API, do carrinho, do QR code, dos gráficos e das páginas |
+| `tests/` | Testes da API, do carrinho, do QR code, dos gráficos, do frete, da conta e das páginas |
 | `docs/git-flow.md` | Como a equipe usa as branches |
 | `docs/teste-da-api.md` | Teste da API |
 
@@ -85,4 +93,6 @@ O projeto usa git-flow. Leia [docs/git-flow.md](docs/git-flow.md) antes do prime
 - Os produtos vêm em inglês e com preços em dólar, como a API envia.
 - A compra é simulada: nada é cobrado nem entregue.
 - O formulário de contato é simulado: a mensagem não sai do navegador.
+- O login é de exercício: não há servidor, e só o e-mail fica guardado no navegador.
+- O frete usa a distância em linha reta até a loja fictícia mais perto.
 - A busca entende só as palavras em português listadas em `js/dados.js`.
