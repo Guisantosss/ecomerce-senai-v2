@@ -101,7 +101,10 @@
   </section>
 
   <main id="produtos" class="largura">
-    <h2 class="titulo-secao">Na prateleira hoje</h2>
+    <div class="prateleira-topo">
+      <h2 class="titulo-secao">Na prateleira hoje</h2>
+      <button type="button" id="abrir-graficos" class="botao graficos-botao" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/></svg>Ver em gráficos</button>
+    </div>
     <fieldset id="categorias" class="categorias">
       <legend class="so-leitor">Categoria</legend>
       <label class="categoria"><input id="cat-tudo" type="radio" name="categoria" value="" form="busca" checked><span>Tudo</span></label>
@@ -183,6 +186,35 @@
   <dialog id="detalhes" class="janela" aria-label="Detalhes do produto" closedby="any">
     <form method="dialog"><button class="fechar" aria-label="Fechar">×</button></form>
     <div id="detalhes-corpo"></div>
+  </dialog>
+
+  <dialog id="graficos" class="janela painel" aria-labelledby="graficos-titulo" closedby="any">
+    <form method="dialog"><button class="fechar" aria-label="Fechar">×</button></form>
+    <div class="painel-corpo">
+      <h2 id="graficos-titulo">A prateleira em números</h2>
+      <p class="painel-sub">Todos os produtos da loja, agrupados por categoria.</p>
+      <dl class="numeros">
+        <div><dt>Produtos</dt><dd id="n-produtos">–</dd></div>
+        <div><dt>Categorias</dt><dd id="n-categorias">–</dd></div>
+        <div><dt>Preço médio</dt><dd id="n-preco">–</dd></div>
+        <div><dt>Nota média</dt><dd id="n-nota">–</dd></div>
+      </dl>
+      <div class="abas" role="group" aria-label="O que o gráfico mostra">
+        <button type="button" data-medida="quantidade" aria-pressed="true">Quantidade</button>
+        <button type="button" data-medida="precoMedio" aria-pressed="false">Preço médio</button>
+        <button type="button" data-medida="notaMedia" aria-pressed="false">Nota média</button>
+      </div>
+      <p id="grafico-titulo" class="grafico-titulo"></p>
+      <div class="grafico"><canvas id="grafico" role="img"></canvas></div>
+      <p id="grafico-aviso" class="grafico-aviso" role="status"></p>
+      <details class="tabela">
+        <summary>Ver os números em tabela</summary>
+        <table>
+          <thead><tr><th scope="col">Categoria</th><th scope="col">Produtos</th><th scope="col">Preço médio</th><th scope="col">Nota média</th></tr></thead>
+          <tbody id="tabela-categorias"></tbody>
+        </table>
+      </details>
+    </div>
   </dialog>
 
   <dialog id="compra" class="janela compra" aria-labelledby="compra-titulo" closedby="any">
@@ -275,6 +307,8 @@
   <script src="js/qrcode.js"></script>
   <script src="js/app.js"></script>
   <script src="js/compra.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" integrity="sha384-9nhczxUqK87bcKHh20fSQcTGD4qq5GhayNYSYWqwBkINBhOfQLg/P5HG5lF1urn4" crossorigin="anonymous"></script>
+  <script src="js/graficos.js"></script>
   <script src="js/carrossel.js"></script>
 </body>
 </html>

@@ -34,6 +34,8 @@ const Api = (() => {
     buscar: (termo, sinal) => pedirLista("/search", { q: termo }, sinal),
     porCategoria: (categoria, sinal) => pedirLista(`/category/${categoria}`, {}, sinal),
     porId: (id, sinal) => pedir(`/${id}`, {}, sinal),
+    // Todos os produtos de uma vez, só com os campos dos gráficos. "limit: 0" pede a lista inteira.
+    todos: async (sinal) => (await pedir("", { limit: 0, select: "category,price,discountPercentage,rating" }, sinal)).products,
   };
 })();
 

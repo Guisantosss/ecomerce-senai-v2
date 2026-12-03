@@ -20,6 +20,7 @@
 | Busca por nome | `/products/search?q=phone&limit=20` |
 | Por categoria | `/products/category/laptops?limit=20` |
 | Por código | `/products/1` |
+| Todos os produtos (gráficos) | `/products?limit=0&select=category,price,discountPercentage,rating` |
 | Lista de categorias (só no teste) | `/products/category-list` |
 | QR code do pedido | `api.qrserver.com/v1/create-qr-code/?data=…&size=400x400` |
 
@@ -40,6 +41,8 @@
 | API manda 30 produtos | Site usa 20 |
 | Sem internet | Mensagem de erro clara |
 | API lenta demais | Mensagem própria |
+| Todos os produtos | Mais de 100, e toda categoria tem nome em português |
+| Resumo por categoria | Quantidade, preço médio com desconto e nota média certos |
 | Resumo do pedido | Número, itens, total e aviso de simulação |
 | Texto com acento e símbolo no QR code | Chega inteiro na API |
 | API do QR code | Devolve uma imagem PNG |
