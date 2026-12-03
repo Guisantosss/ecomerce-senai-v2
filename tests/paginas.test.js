@@ -31,6 +31,11 @@ test("todas as páginas têm o mesmo rodapé", () => {
   for (const pagina of paginas) assert.equal(trecho(pagina, '<footer class="rodape">', "</footer>"), modelo, pagina);
 });
 
+test("todas as páginas têm a mesma janela de login", () => {
+  const modelo = trecho("index.html", '<dialog id="login"', "</dialog>");
+  for (const pagina of paginas) assert.equal(trecho(pagina, '<dialog id="login"', "</dialog>"), modelo, pagina);
+});
+
 test("cada página, menos a inicial, marca o próprio link no menu", () => {
   for (const pagina of paginas.filter((p) => p !== "index.html")) {
     assert.match(ler(pagina), new RegExp(`href="${pagina}" aria-current="page"`), pagina);
