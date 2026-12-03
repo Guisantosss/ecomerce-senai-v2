@@ -842,3 +842,41 @@ html:has(dialog[open]) { overflow: hidden; }
 .equipe img { flex: none; width: 96px; height: 96px; border-radius: 50%; object-fit: cover; }
 .equipe p { color: var(--suave); }
 .equipe strong { display: block; color: var(--tinta); font-size: 1.25rem; }
+
+/* Gráficos */
+
+.prateleira-topo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; margin-bottom: 16px; }
+.prateleira-topo .titulo-secao { margin: 0; }
+.graficos-botao { display: inline-flex; align-items: center; gap: 8px; background: var(--tinta); color: var(--papel); }
+.graficos-botao svg { width: 20px; height: 20px; }
+
+.painel-corpo { padding: 28px 20px 32px; }
+.painel-corpo h2 { padding-right: 56px; font-size: 1.875rem; font-weight: 850; line-height: 1.1; letter-spacing: -0.02em; }
+.painel-sub { margin-top: 6px; color: var(--suave); }
+
+.numeros { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 20px 0 24px; }
+.numeros div { padding: 14px 16px; border-radius: 16px; background: var(--neutro); }
+.numeros dt { color: var(--suave); font-size: 0.9375rem; }
+.numeros dd { margin: 2px 0 0; font-size: 1.75rem; font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; }
+
+.abas { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 24px; background: var(--neutro); }
+.abas button { min-height: 40px; padding-inline: 16px; border-radius: 999px; background: none; color: var(--tinta); font-weight: 650; }
+.abas button:hover { background: var(--papel); }
+.abas [aria-pressed="true"], .abas [aria-pressed="true"]:hover { background: var(--tinta); color: var(--papel); }
+
+.grafico-titulo { margin: 20px 0 8px; font-weight: 700; }
+.grafico { position: relative; height: 560px; }
+.grafico-aviso:empty { display: none; }
+.grafico-aviso { margin-top: 8px; color: var(--suave); }
+
+.tabela { margin-top: 16px; }
+.tabela summary { display: flex; align-items: center; min-height: 44px; font-weight: 700; cursor: pointer; }
+.tabela table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.tabela :is(th, td) { padding: 8px 6px; border-bottom: 1px solid var(--neutro); text-align: right; }
+.tabela :is(th, td):first-child { text-align: left; }
+.tabela th { color: var(--suave); font-weight: 650; }
+
+@media (min-width: 700px) {
+  .numeros { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .painel-corpo { padding: 40px; }
+}

@@ -1,5 +1,11 @@
 # Histórico de versões
 
+## 0.10.0: Epic 09 (03/12/2026)
+
+- Modal de gráficos com Chart.js: quantidade, preço médio e nota média por categoria, com números de destaque e tabela.
+- Botão Ver em gráficos na área do filtro e da busca.
+- Categorias em português também nos gráficos.
+
 ## 0.9.0: Epic 07 (03/12/2026)
 
 - Página sobre nós com história, pilares e imagens da equipe, com o mesmo cabeçalho e rodapé.

@@ -1,8 +1,8 @@
 # Gôndola
 
-Catálogo de produtos feito com HTML, CSS e JavaScript puro. Os produtos vêm da API pública [DummyJSON](https://dummyjson.com/docs/products) e o QR code da compra, da API [goQR](https://goqr.me/api/).
+Catálogo de produtos feito com HTML, CSS e JavaScript puro. Os produtos vêm da API pública [DummyJSON](https://dummyjson.com/docs/products), o QR code da compra vem da API [goQR](https://goqr.me/api/) e os gráficos usam o [Chart.js](https://www.chartjs.org/).
 
-- **Versão:** 0.9.0 ([histórico](CHANGELOG.md))
+- **Versão:** 0.10.0 ([histórico](CHANGELOG.md))
 - **Site:** https://guisantosss.github.io/ecomerce-senai-v2/
 - **Código:** https://github.com/Guisantosss/ecomerce-senai-v2
 - **Equipe:** G Santos e Amaral
@@ -21,7 +21,7 @@ O trabalho está dividido em epics, que o professor publica como issues. Cada en
 | 06 | Página de contato | 0.8.0 |
 | 07 | Página sobre nós e visual novo | 0.9.0 |
 | 08 | Carrinho, modal de compra, QR code e botões da compra | 0.6.0 e 0.7.0 |
-| 09 | Gráficos dos produtos | A fazer |
+| 09 | Gráficos dos produtos | 0.10.0 |
 | 10 | Login, frete e mapa com Leaflet | A fazer |
 
 ## O que o site faz
@@ -42,6 +42,7 @@ O trabalho está dividido em epics, que o professor publica como issues. Cada en
 - Página de contato com formulário de mensagem, telefone, horário de atendimento, redes sociais e mapa.
 - Menu e rodapé iguais em todas as páginas.
 - Página sobre nós com a história, os pilares e a equipe.
+- Gráficos com a quantidade, o preço médio e a nota média de cada categoria.
 
 ## Como abrir
 
@@ -68,9 +69,10 @@ Com Node 22 ou mais novo, rode `npm test`. Os casos estão em [docs/teste-da-api
 | `js/app.js` | Cards, busca e detalhes |
 | `js/compra.js` | Gaveta do carrinho e janela de compra |
 | `js/contato.js` | Formulário de contato |
+| `js/graficos.js` | Modal de gráficos |
 | `js/carrossel.js` | Carrossel de destaques |
 | `img/` | Fotos da vitrine, do carrossel e da equipe |
-| `tests/` | Testes da API, do carrinho, do QR code e das páginas |
+| `tests/` | Testes da API, do carrinho, do QR code, dos gráficos e das páginas |
 | `docs/git-flow.md` | Como a equipe usa as branches |
 | `docs/teste-da-api.md` | Teste da API |
 
