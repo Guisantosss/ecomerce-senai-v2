@@ -20,6 +20,7 @@
         <a href="sobre.html" aria-current="page">Sobre nós</a>
         <a href="contato.html">Contato</a>
       </nav>
+      <button type="button" id="entrar" class="entrar" aria-haspopup="dialog"><svg class="emblema" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#fff"/><path d="M8 24V15a8 8 0 0 1 16 0v9z" fill="#1f35e0"/><path d="M4 24h24v3H4z" fill="#ffcb1f"/></svg><span id="entrar-texto">Entrar</span></button>
     </div>
   </header>
 
@@ -103,5 +104,34 @@
       <p>Produtos fictícios, com preços em dólar. Site na versão 0.10.0.</p>
     </div>
   </footer>
+
+  <dialog id="login" class="janela login" aria-label="Sua conta" closedby="any">
+    <form method="dialog"><button class="fechar" aria-label="Fechar">×</button></form>
+    <div class="login-corpo">
+      <div id="login-entrar">
+        <h2>Entre na sua conta</h2>
+        <p class="nota">Login de exercício: não há servidor, e a senha não é guardada nem enviada.</p>
+        <form id="formulario-login" class="formulario">
+          <label for="login-email">E-mail</label>
+          <input id="login-email" name="email" type="email" autocomplete="email" required maxlength="120">
+          <label for="login-senha">Senha</label>
+          <input id="login-senha" name="senha" type="password" autocomplete="current-password" required minlength="6">
+          <label class="mostrar-senha"><input type="checkbox" name="mostrar"> Mostrar a senha</label>
+          <button type="submit" class="botao enviar">Entrar</button>
+        </form>
+      </div>
+      <div id="login-pronto" hidden>
+        <h2 id="login-ola" tabindex="-1"></h2>
+        <p>Você entrou como <strong id="login-conta"></strong>.</p>
+        <div class="acoes">
+          <button type="button" id="sair" class="botao">Sair da conta</button>
+          <form method="dialog"><button class="botao continuar">Continuar comprando</button></form>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="js/conta.js"></script>
+  <script src="js/login.js"></script>
 </body>
 </html>
