@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## 0.9.0: Epic 07 (03/12/2026)
+
+- Página sobre nós com história, pilares e imagens da equipe, com o mesmo cabeçalho e rodapé.
+- Visual novo: cabeçalho fixo com o emblema da loja, títulos de seção, faixa de benefícios com ícones e cada produto apoiado numa prateleira.
+
 ## 0.8.0: Epic 06 (02/12/2026)
 
 - Página de contato com banner, formulário de mensagem, dados da loja, horário de atendimento, redes sociais e mapa.
