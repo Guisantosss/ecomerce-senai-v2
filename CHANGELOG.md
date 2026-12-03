@@ -1,5 +1,12 @@
 # Histórico de versões
 
+## 0.11.0: Epic 10 (03/12/2026)
+
+- Tela de login ao clicar no emblema da loja, no cabeçalho de todas as páginas (guarda só o e-mail).
+- Cálculo do frete no JavaScript, com o botão na página inicial e o modal que usa a localização do navegador ou o estado escolhido.
+- Mapa da página de contato com Leaflet, mostrando as três lojas.
+- Pinos do mapa com o emblema da loja.
+
 ## 0.10.0: Epic 09 (03/12/2026)
 
 - Modal de gráficos com Chart.js: quantidade, preço médio e nota média por categoria, com números de destaque e tabela.
