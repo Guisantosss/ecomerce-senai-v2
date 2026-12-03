@@ -79,5 +79,22 @@ function traduzir(texto) {
   return conhecida ? PALAVRAS[conhecida] : texto.trim();
 }
 
+// Agrupa os produtos por categoria: quantos são, preço médio (já com desconto) e nota média.
+function resumirCategorias(produtos) {
+  const grupos = new Map();
+  for (const { category, price, discountPercentage, rating } of produtos) {
+    const grupo = grupos.get(category) ?? { categoria: category, nome: CATEGORIAS[category]?.nome ?? category, quantidade: 0, somaPreco: 0, somaNota: 0 };
+    grupo.quantidade += 1;
+    grupo.somaPreco += price * (1 - discountPercentage / 100);
+    grupo.somaNota += rating;
+    grupos.set(category, grupo);
+  }
+  return [...grupos.values()].map(({ somaPreco, somaNota, ...grupo }) => ({
+    ...grupo,
+    precoMedio: somaPreco / grupo.quantidade,
+    notaMedia: somaNota / grupo.quantidade,
+  }));
+}
+
 // Permite usar este arquivo nos testes.
-if (typeof module !== "undefined") module.exports = { CATEGORIAS, PALAVRAS, traduzir };
+if (typeof module !== "undefined") module.exports = { CATEGORIAS, PALAVRAS, traduzir, resumirCategorias };
