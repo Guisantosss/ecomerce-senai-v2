@@ -79,14 +79,18 @@ function traduzir(texto) {
   return conhecida ? PALAVRAS[conhecida] : texto.trim();
 }
 
+// Preço com o desconto aplicado, como aparece no card.
+const precoFinal = (produto) => produto.price * (1 - produto.discountPercentage / 100);
+
 // Agrupa os produtos por categoria: quantos são, preço médio (já com desconto) e nota média.
 function resumirCategorias(produtos) {
   const grupos = new Map();
-  for (const { category, price, discountPercentage, rating } of produtos) {
+  for (const produto of produtos) {
+    const { category } = produto;
     const grupo = grupos.get(category) ?? { categoria: category, nome: CATEGORIAS[category]?.nome ?? category, quantidade: 0, somaPreco: 0, somaNota: 0 };
     grupo.quantidade += 1;
-    grupo.somaPreco += price * (1 - discountPercentage / 100);
-    grupo.somaNota += rating;
+    grupo.somaPreco += precoFinal(produto);
+    grupo.somaNota += produto.rating;
     grupos.set(category, grupo);
   }
   return [...grupos.values()].map(({ somaPreco, somaNota, ...grupo }) => ({
@@ -97,4 +101,4 @@ function resumirCategorias(produtos) {
 }
 
 // Permite usar este arquivo nos testes.
-if (typeof module !== "undefined") module.exports = { CATEGORIAS, PALAVRAS, traduzir, resumirCategorias };
+if (typeof module !== "undefined") module.exports = { CATEGORIAS, PALAVRAS, traduzir, precoFinal, resumirCategorias };
