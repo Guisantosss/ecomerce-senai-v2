@@ -35,10 +35,13 @@ const Carrinho = (() => {
   const preco = (centavos) => dinheiro.format(centavos / 100);
 
   // Texto que vai dentro do QR code. Curto, para o QR code ficar fácil de ler pela câmera.
-  function resumo(itens, numero) {
+  // A entrega ({ nome, centavos }) entra no texto e no total.
+  function resumo(itens, numero, entrega) {
     const unidades = contar(itens);
     const palavra = unidades === 1 ? "item" : "itens";
-    return `Gôndola, pedido ${numero}: ${unidades} ${palavra}, total ${preco(somar(itens))}. Pagamento simulado, nada foi cobrado.`;
+    const frete = entrega ? `, entrega ${entrega.nome.toLowerCase()} ${preco(entrega.centavos)}` : "";
+    const total = somar(itens) + (entrega?.centavos ?? 0);
+    return `Gôndola, pedido ${numero}: ${unidades} ${palavra}${frete}, total ${preco(total)}. Pagamento simulado, nada foi cobrado.`;
   }
 
   // Se o navegador bloquear o armazenamento (como em algumas janelas anônimas), o carrinho só não fica salvo.
