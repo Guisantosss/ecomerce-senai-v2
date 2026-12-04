@@ -109,8 +109,8 @@
     <form method="dialog"><button class="fechar" aria-label="Fechar">×</button></form>
     <div class="login-corpo">
       <div id="login-entrar">
-        <h2>Entre na sua conta</h2>
-        <p class="nota">Login de exercício: não há servidor, e a senha não é guardada nem enviada.</p>
+        <h2 class="titulo-janela">Entre na sua conta</h2>
+        <p class="observacao">Login de exercício: não há servidor, e a senha não é guardada nem enviada.</p>
         <form id="formulario-login" class="formulario">
           <label for="login-email">E-mail</label>
           <input id="login-email" name="email" type="email" autocomplete="email" required maxlength="120">
@@ -121,7 +121,7 @@
         </form>
       </div>
       <div id="login-pronto" hidden>
-        <h2 id="login-ola" tabindex="-1"></h2>
+        <h2 id="login-ola" class="titulo-janela" tabindex="-1"></h2>
         <p>Você entrou como <strong id="login-conta"></strong>.</p>
         <div class="acoes">
           <button type="button" id="sair" class="botao">Sair da conta</button>

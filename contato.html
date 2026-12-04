@@ -58,7 +58,7 @@
         <label for="texto">Mensagem</label>
         <textarea id="texto" name="texto" rows="6" required minlength="10" maxlength="1000"></textarea>
         <button type="submit" class="botao enviar">Enviar mensagem</button>
-        <p class="nota">Este site é um exercício: a mensagem não sai do seu navegador.</p>
+        <p class="observacao">Este site é um exercício: a mensagem não sai do seu navegador.</p>
       </form>
       <div id="enviado" class="enviado" data-cor="verde" tabindex="-1" hidden>
         <h3>Recebemos sua mensagem, <span id="quem"></span>!</h3>
@@ -98,7 +98,7 @@
     <section class="local" data-cor="verde" aria-labelledby="local-titulo">
       <div>
         <h2 id="local-titulo">Nossas lojas</h2>
-        <p class="nota">Lojas fictícias: os endereços são só exemplos. Escolha uma loja para vê-la no mapa.</p>
+        <p class="observacao">Lojas fictícias: os endereços são só exemplos. Escolha uma loja para vê-la no mapa.</p>
         <ul id="lojas" class="lojas"></ul>
       </div>
       <div id="mapa" class="mapa" role="region" aria-label="Mapa com as lojas da Gôndola"></div>
@@ -143,8 +143,8 @@
     <form method="dialog"><button class="fechar" aria-label="Fechar">×</button></form>
     <div class="login-corpo">
       <div id="login-entrar">
-        <h2>Entre na sua conta</h2>
-        <p class="nota">Login de exercício: não há servidor, e a senha não é guardada nem enviada.</p>
+        <h2 class="titulo-janela">Entre na sua conta</h2>
+        <p class="observacao">Login de exercício: não há servidor, e a senha não é guardada nem enviada.</p>
         <form id="formulario-login" class="formulario">
           <label for="login-email">E-mail</label>
           <input id="login-email" name="email" type="email" autocomplete="email" required maxlength="120">
@@ -155,7 +155,7 @@
         </form>
       </div>
       <div id="login-pronto" hidden>
-        <h2 id="login-ola" tabindex="-1"></h2>
+        <h2 id="login-ola" class="titulo-janela" tabindex="-1"></h2>
         <p>Você entrou como <strong id="login-conta"></strong>.</p>
         <div class="acoes">
           <button type="button" id="sair" class="botao">Sair da conta</button>

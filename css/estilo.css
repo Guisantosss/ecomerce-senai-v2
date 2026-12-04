@@ -1,3 +1,30 @@
+/*
+  Visual da Gôndola, usado pelas três páginas.
+
+   1. Cores e medidas
+   2. Base
+   3. Peças comuns: botão, título de seção, janela, ações e formulário
+   4. Cabeçalho
+   5. Topo e vitrine
+   6. Carrossel
+   7. Benefícios
+   8. Prateleira: filtro, cards e avisos
+   9. Detalhes do produto
+  10. Carrinho
+  11. Compra e QR code
+  12. Gráficos
+  13. Frete
+  14. Login
+  15. Página de contato
+  16. Página sobre nós
+  17. Rodapé
+  18. Menos movimento
+
+  O celular vem primeiro. As telas maiores mudam a partir de 700 px (tablet) e de 1000 px (computador).
+*/
+
+/* 1. Cores e medidas */
+
 :root {
   --tinta: #0c1445;
   --suave: #4b5482;
@@ -7,10 +34,9 @@
   --papel: #ffffff;
   --neutro: #eceffa;
   --borda: 16px;
-  --sombra: 0 18px 40px -18px rgb(12 20 69 / 0.45);
 }
 
-/* Cada grupo de categorias tem uma cor, usada nos cards e nos detalhes. */
+/* Cada grupo de categorias tem uma cor clara, escolhida pelo atributo data-cor. */
 [data-cor="rosa"] { --cor: #ffc4dc; }
 [data-cor="lilas"] { --cor: #dccbff; }
 [data-cor="mel"] { --cor: #ffdf85; }
@@ -19,7 +45,11 @@
 [data-cor="laranja"] { --cor: #ffcda8; }
 [data-cor="agua"] { --cor: #aee9e3; }
 
-/* Base */
+@media (min-width: 700px) {
+  :root { --borda: 28px; }
+}
+
+/* 2. Base */
 
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -52,6 +82,7 @@ button { border: 0; font: inherit; cursor: pointer; }
   padding-inline: var(--borda);
 }
 
+/* Some da tela, mas o leitor de tela continua lendo. */
 .so-leitor {
   position: absolute;
   width: 1px;
@@ -61,7 +92,7 @@ button { border: 0; font: inherit; cursor: pointer; }
   white-space: nowrap;
 }
 
-.logo { font-size: 1.5rem; font-weight: 900; letter-spacing: -0.02em; }
+/* 3. Peças comuns */
 
 .botao {
   min-height: 44px;
@@ -77,26 +108,103 @@ button { border: 0; font: inherit; cursor: pointer; }
 /* Link com cara de botão. */
 a.botao { display: inline-flex; align-items: center; text-decoration: none; }
 
-@media (min-width: 700px) {
-  :root { --borda: 28px; }
+.titulo-secao { margin-bottom: 16px; font-size: clamp(1.75rem, 3.6vw, 2.5rem); font-weight: 850; line-height: 1.05; letter-spacing: -0.025em; }
+
+/* Janela (dialog): detalhes, compra, gráficos, frete e login. A gaveta do carrinho tem regras próprias. */
+.janela {
+  width: min(900px, 100% - 32px);
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  border: 0;
+  border-radius: 28px;
+  color: var(--tinta);
 }
 
-/* Cabeçalho */
+.janela[open] { animation: subir 0.25s ease-out; }
+.janela::backdrop, .gaveta::backdrop { background: rgb(12 20 69 / 0.75); }
+
+/* O botão de fechar acompanha a rolagem da janela. */
+.janela > form { position: sticky; z-index: 1; top: 0; height: 0; }
+
+.fechar {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--tinta);
+  color: var(--papel);
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.fechar:hover { background: var(--azul); }
+
+/* O espaço à direita deixa o título livre do botão de fechar. */
+.titulo-janela { padding-right: 56px; font-size: 1.875rem; font-weight: 850; line-height: 1.1; letter-spacing: -0.02em; }
+.titulo-janela:focus { outline: none; box-shadow: none; }
+.painel-sub { margin-top: 6px; color: var(--suave); }
+
+/* Trava a rolagem da página enquanto uma janela está aberta. */
+html:has(dialog[open]) { overflow: hidden; }
+
+@keyframes subir {
+  from { opacity: 0; transform: translateY(24px); }
+}
+
+/* Botões lado a lado no fim de uma janela (detalhes do produto e login). */
+.acoes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.acoes .botao { flex: 1 1 180px; min-height: 52px; }
+.acoes form { display: contents; }
+
+/* Formulário: contato e login. */
+.formulario { display: grid; gap: 6px; margin-top: 12px; }
+.formulario label { margin-top: 10px; font-weight: 700; }
+
+.formulario :is(input, select, textarea) {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background: var(--neutro);
+  color: var(--tinta);
+  font: inherit;
+}
+
+.formulario textarea { resize: vertical; }
+.formulario :is(input, select, textarea):focus { background: var(--papel); }
+.formulario :user-invalid { border-color: var(--oferta); }
+
+.enviar { justify-self: start; min-height: 52px; margin-top: 16px; padding-inline: 28px; background: var(--amarelo); font-size: 1.125rem; }
+
+/* Texto pequeno de explicação, como "Login de exercício". */
+.observacao { color: var(--suave); font-size: 0.9375rem; }
+
+/* 4. Cabeçalho */
 
 .cabecalho { position: relative; z-index: 3; background: var(--azul); color: var(--papel); }
 :is(.cabecalho, .topo) :focus-visible { outline-color: var(--amarelo); box-shadow: none; }
 
-/* O topo tem uma textura de pontos leve e termina na prateleira amarela. */
-.topo {
-  border-bottom: 14px solid var(--amarelo);
-  background: radial-gradient(rgb(255 255 255 / 0.1) 1.5px, transparent 2px) 0 0 / 24px 24px, var(--azul);
-  color: var(--papel);
-}
-
 /* No celular, o menu desce para a segunda linha e o botão Entrar fica ao lado do logo. */
 .barra { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding-block: 14px; }
 .barra nav { display: flex; flex-wrap: wrap; order: 1; width: 100%; gap: 2px; margin-left: -10px; }
+
+.logo { display: inline-flex; align-items: center; gap: 10px; font-size: 1.5rem; font-weight: 900; letter-spacing: -0.02em; }
 .barra .logo { margin-right: auto; color: var(--papel); text-decoration: none; }
+.emblema { flex: none; width: 34px; height: 34px; }
+
+.barra nav a {
+  padding: 8px 10px;
+  border-radius: 999px;
+  color: var(--papel);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.barra nav a:hover { background: rgb(255 255 255 / 0.16); }
+.barra nav [aria-current="page"], .barra nav [aria-current="page"]:hover { background: var(--amarelo); color: var(--tinta); }
 
 .entrar {
   display: inline-flex;
@@ -112,20 +220,24 @@ a.botao { display: inline-flex; align-items: center; text-decoration: none; }
 
 .entrar:hover { background: rgb(255 255 255 / 0.26); }
 .entrar .emblema { width: 36px; height: 36px; }
-.logo { display: inline-flex; align-items: center; gap: 10px; }
-.emblema { flex: none; width: 34px; height: 34px; }
 
-.barra nav a {
-  padding: 8px 10px;
-  border-radius: 999px;
-  color: var(--papel);
-  font-weight: 600;
-  text-decoration: none;
+/* No tablet e no computador, o cabeçalho fica fixo no topo. */
+@media (min-width: 700px) {
+  html { scroll-padding-top: 96px; }
+  .cabecalho { position: sticky; top: 0; box-shadow: 0 1px 0 rgb(255 255 255 / 0.14), 0 12px 24px -18px rgb(12 20 69 / 0.8); }
+  .barra { padding-block: 16px; }
+  .barra nav { order: 0; width: auto; margin-left: 0; }
+  .barra nav a { padding-inline: 16px; }
 }
 
-.barra nav a:hover { background: rgb(255 255 255 / 0.16); }
-.barra nav [aria-current="page"] { background: var(--amarelo); color: var(--tinta); }
-.barra nav [aria-current="page"]:hover { background: var(--amarelo); }
+/* 5. Topo e vitrine */
+
+/* O topo tem uma textura de pontos leve e termina na prateleira amarela. */
+.topo {
+  border-bottom: 14px solid var(--amarelo);
+  background: radial-gradient(rgb(255 255 255 / 0.1) 1.5px, transparent 2px) 0 0 / 24px 24px, var(--azul);
+  color: var(--papel);
+}
 
 .topo-grade { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
 .chamada { padding-top: 16px; }
@@ -138,6 +250,8 @@ a.botao { display: inline-flex; align-items: center; text-decoration: none; }
   letter-spacing: -0.03em;
   text-wrap: balance;
 }
+
+.subtitulo { max-width: 34ch; margin-top: 16px; color: #dfe3ff; font-size: 1.25rem; }
 
 .busca {
   display: flex;
@@ -176,7 +290,7 @@ a.botao { display: inline-flex; align-items: center; text-decoration: none; }
 
 .busca button:hover { background: var(--tinta); color: var(--papel); }
 
-/* Vitrine: produtos em nichos coloridos, apoiados na prateleira amarela. */
+/* Vitrine: produtos em arcos coloridos, apoiados na prateleira amarela. A sombra dá profundidade. */
 .nichos { display: flex; align-items: flex-end; gap: 10px; height: 180px; }
 
 .nicho {
@@ -187,15 +301,13 @@ a.botao { display: inline-flex; align-items: center; text-decoration: none; }
   justify-content: center;
   height: 100%;
   padding: 0;
+  overflow: clip;
   border-radius: 999px 999px 0 0;
   background: var(--cor);
+  box-shadow: inset 0 -40px 50px -40px rgb(12 20 69 / 0.4);
 }
 
 .nicho:nth-child(odd) { height: 82%; }
-
-/* Sombra por dentro do arco e embaixo do produto dão profundidade à vitrine. */
-.nicho { overflow: clip; box-shadow: inset 0 -40px 50px -40px rgb(12 20 69 / 0.4); }
-.nicho img { filter: drop-shadow(0 14px 10px rgb(12 20 69 / 0.35)); }
 
 .nicho img {
   width: auto;
@@ -203,6 +315,7 @@ a.botao { display: inline-flex; align-items: center; text-decoration: none; }
   height: 66%;
   object-fit: contain;
   object-position: bottom;
+  filter: drop-shadow(0 14px 10px rgb(12 20 69 / 0.35));
   transition: transform 0.2s;
   animation: pousar 0.6s cubic-bezier(0.3, 1.4, 0.5, 1) backwards;
 }
@@ -217,11 +330,6 @@ a.botao { display: inline-flex; align-items: center; text-decoration: none; }
 }
 
 @media (min-width: 700px) {
-  html { scroll-padding-top: 96px; }
-  .cabecalho { position: sticky; top: 0; box-shadow: 0 1px 0 rgb(255 255 255 / 0.14), 0 12px 24px -18px rgb(12 20 69 / 0.8); }
-  .barra { padding-block: 16px; }
-  .barra nav { order: 0; width: auto; margin-left: 0; }
-  .barra nav a { padding-inline: 16px; }
   .chamada { padding-top: 32px; }
 }
 
@@ -231,11 +339,7 @@ a.botao { display: inline-flex; align-items: center; text-decoration: none; }
   .nichos { gap: 16px; height: 360px; }
 }
 
-/* Títulos de seção */
-
-.titulo-secao { margin-bottom: 16px; font-size: clamp(1.75rem, 3.6vw, 2.5rem); font-weight: 850; line-height: 1.05; letter-spacing: -0.025em; }
-
-/* Carrossel */
+/* 6. Carrossel */
 
 .carrossel { margin-top: 40px; }
 
@@ -310,9 +414,70 @@ a.botao { display: inline-flex; align-items: center; text-decoration: none; }
   .slide img { height: 280px; }
 }
 
-/* Cards */
+/* 7. Benefícios */
+
+/* Faixa escura com ícones, para quebrar o ritmo dos blocos claros. */
+.beneficios ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 16px;
+  margin: 40px 0 0;
+  padding: 24px 20px;
+  border-radius: 28px;
+  background: var(--tinta);
+  color: var(--papel);
+  list-style: none;
+}
+
+.beneficios li { display: grid; align-content: start; gap: 4px; }
+.beneficios strong { font-size: 1.125rem; font-weight: 800; line-height: 1.2; }
+.beneficios span { color: #c9cde8; }
+.beneficios .icone { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 8px; border-radius: 50%; background: var(--amarelo); color: var(--tinta); }
+.beneficios svg { width: 24px; height: 24px; }
+
+.frete-botao { justify-self: start; min-height: 40px; margin-top: 10px; padding: 6px 16px; background: var(--amarelo); }
+
+@media (min-width: 1000px) {
+  .beneficios { margin-top: 24px; }
+  .beneficios ul { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; padding: 32px 40px; }
+}
+
+/* 8. Prateleira: filtro, cards e avisos */
 
 #produtos { margin-top: 56px; }
+
+.prateleira-topo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; margin-bottom: 16px; }
+.prateleira-topo .titulo-secao { margin: 0; }
+.graficos-botao { display: inline-flex; align-items: center; gap: 8px; background: var(--tinta); color: var(--papel); }
+.graficos-botao svg { width: 20px; height: 20px; }
+
+/* Filtro por categoria: no celular, a fila de pílulas rola para o lado. */
+.categorias {
+  display: flex;
+  gap: 8px;
+  min-width: 0;
+  margin: 24px calc(var(--borda) * -1) 0;
+  padding: 4px var(--borda) 12px;
+  border: 0;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.categoria { position: relative; flex: none; }
+.categoria input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+
+.categoria span {
+  display: block;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: var(--cor, var(--neutro));
+  font-weight: 600;
+}
+
+.categoria:hover span { box-shadow: inset 0 0 0 2px var(--tinta); }
+.categoria input:checked + span { background: var(--tinta); color: var(--papel); }
+.categoria input:focus-visible + span { outline: 3px solid var(--azul); outline-offset: 2px; }
+
 .situacao { margin-block: 20px 24px; color: var(--suave); font-weight: 650; }
 
 .prateleira {
@@ -327,6 +492,7 @@ a.botao { display: inline-flex; align-items: center; text-decoration: none; }
 
 .card { display: flex; position: relative; flex-direction: column; }
 
+/* Palco: o fundo colorido da foto, usado no card, nos detalhes e no carrinho. */
 .palco {
   display: grid;
   position: relative;
@@ -337,11 +503,11 @@ a.botao { display: inline-flex; align-items: center; text-decoration: none; }
 }
 
 .palco img { width: 84%; height: auto; transition: transform 0.2s; }
+.palco:not(:has(img))::before { content: "Sem foto"; color: var(--suave); }
 
 /* A borda amarela com sombra é a prateleira em que o produto está apoiado. */
 .card .palco { border-bottom: 10px solid var(--amarelo); box-shadow: 0 18px 16px -18px rgb(12 20 69 / 0.55); }
 .card:hover .palco img { transform: scale(1.07); }
-.palco:not(:has(img))::before { content: "Sem foto"; color: var(--suave); }
 
 .desconto {
   position: absolute;
@@ -385,85 +551,50 @@ a.botao { display: inline-flex; align-items: center; text-decoration: none; }
 /* Faz o card inteiro abrir os detalhes. */
 .card .botao::after { content: ""; position: absolute; inset: 0; }
 
+/* Botão + do card, que põe o produto no carrinho. Fica por cima da camada que abre os detalhes. */
+.card .colocar {
+  position: absolute;
+  z-index: 1;
+  right: 10px;
+  bottom: 10px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--tinta);
+  color: var(--papel);
+  font-size: 1.75rem;
+  line-height: 1;
+  transition: transform 0.15s;
+}
+
+.card .colocar:hover { background: var(--amarelo); color: var(--tinta); }
+.card .colocar:active { transform: scale(0.9); }
+.colocar:disabled, .comprar:disabled { opacity: 0.4; pointer-events: none; }
+
+/* Esqueleto: blocos que piscam enquanto os produtos carregam. */
 .card-vazio { height: 420px; border-radius: 24px; background: var(--neutro); animation: pulsar 1s infinite alternate; }
 
 @keyframes pulsar {
   to { opacity: 0.5; }
 }
 
-@media (min-width: 700px) {
-  .prateleira { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 20px; }
-}
-
-@media (min-width: 1000px) {
-  .prateleira { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 48px 24px; }
-}
-
-/* Rodapé */
-
-.rodape { margin-top: 64px; border-top: 14px solid var(--amarelo); background: var(--tinta); color: var(--papel); }
-.rodape :focus-visible { outline-color: var(--amarelo); box-shadow: none; }
-.rodape-grade { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; padding-block: 40px 32px; }
-.rodape-grade > :first-child { grid-column: 1 / -1; }
-.rodape h2 { margin-bottom: 8px; color: var(--amarelo); font-size: 1rem; font-weight: 700; }
-.rodape ul { margin: 0; padding: 0; list-style: none; }
-.rodape li + li { margin-top: 4px; }
-.rodape a { color: var(--papel); }
-.rodape a:hover { color: var(--amarelo); }
-.rodape-base { padding-block: 20px; border-top: 1px solid rgb(255 255 255 / 0.2); color: #c9cde8; font-size: 0.9375rem; }
-
-@media (min-width: 700px) {
-  .rodape { margin-top: 96px; }
-  .rodape-grade { grid-template-columns: 2fr repeat(3, 1fr); padding-block: 56px 40px; }
-  .rodape-grade > :first-child { grid-column: auto; }
-}
-
-.rodape .logo .emblema { width: 30px; height: 30px; }
-
-/* Avisos */
-
+/* Avisos de busca sem resultado e de falha da API. */
 .aviso { padding: 32px 24px; border-radius: 24px; background: var(--neutro); }
 .aviso h2 { font-size: 1.75rem; font-weight: 800; line-height: 1.15; }
 .aviso p { max-width: 60ch; margin-block: 8px 20px; }
 .aviso .botao { margin: 0 4px 8px 0; background: var(--amarelo); }
 .aviso .botao:hover { background: var(--tinta); }
 
-/* Detalhes */
-
-.janela {
-  width: min(900px, 100% - 32px);
-  max-height: calc(100dvh - 32px);
-  padding: 0;
-  border: 0;
-  border-radius: 28px;
-  color: var(--tinta);
+@media (min-width: 700px) {
+  .prateleira { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 20px; }
 }
 
-.janela[open] { animation: subir 0.25s ease-out; }
-.janela::backdrop, .gaveta::backdrop { background: rgb(12 20 69 / 0.75); }
-.janela > form { position: sticky; z-index: 1; top: 0; height: 0; }
-
-.fechar {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: var(--tinta);
-  color: var(--papel);
-  font-size: 1.5rem;
-  line-height: 1;
+@media (min-width: 1000px) {
+  .categorias { flex-wrap: wrap; overflow: visible; }
+  .prateleira { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 48px 24px; }
 }
 
-.fechar:hover { background: var(--azul); }
-
-/* Trava a rolagem da página enquanto uma janela está aberta. */
-html:has(dialog[open]) { overflow: hidden; }
-
-@keyframes subir {
-  from { opacity: 0; transform: translateY(24px); }
-}
+/* 9. Detalhes do produto */
 
 #detalhes-corpo:not(:has(.ficha)) { padding: 48px 72px 48px 28px; }
 
@@ -472,9 +603,13 @@ html:has(dialog[open]) { overflow: hidden; }
 .ficha-texto { align-self: center; padding: 24px; }
 .ficha .nome { font-size: 1.875rem; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; }
 .ficha .agora { font-size: 2.25rem; }
-.descricao { margin-top: 16px; }
 .ficha .selos { margin-top: 16px; font-weight: 600; }
+.descricao { margin-top: 16px; }
 .codigo { color: var(--suave); }
+
+.ficha .colocar { background: var(--tinta); color: var(--papel); }
+.ficha .colocar:hover { background: var(--azul); }
+.comprar { background: var(--amarelo); }
 
 @media (min-width: 700px) {
   .ficha { grid-template-columns: 1fr 1fr; }
@@ -482,67 +617,9 @@ html:has(dialog[open]) { overflow: hidden; }
   .ficha-texto { padding: 64px 32px 32px; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-}
+/* 10. Carrinho */
 
-.beneficios ul {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px 16px;
-  margin: 40px 0 0;
-  padding: 24px 20px;
-  border-radius: 28px;
-  background: var(--tinta);
-  color: var(--papel);
-  list-style: none;
-}
-
-.beneficios li { display: grid; align-content: start; gap: 4px; }
-.beneficios strong { font-size: 1.125rem; font-weight: 800; line-height: 1.2; }
-.beneficios span { color: #c9cde8; }
-.beneficios .icone { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 8px; border-radius: 50%; background: var(--amarelo); color: var(--tinta); }
-.beneficios svg { width: 24px; height: 24px; }
-
-@media (min-width: 1000px) {
-  .beneficios { margin-top: 24px; }
-  .beneficios ul { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; padding: 32px 40px; }
-}
-
-/* Filtro por categoria */
-
-.categorias {
-  display: flex;
-  gap: 8px;
-  min-width: 0;
-  margin: 24px calc(var(--borda) * -1) 0;
-  padding: 4px var(--borda) 12px;
-  border: 0;
-  overflow-x: auto;
-  scrollbar-width: thin;
-}
-
-.categoria { position: relative; flex: none; }
-.categoria input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
-
-.categoria span {
-  display: block;
-  padding: 9px 16px;
-  border-radius: 999px;
-  background: var(--cor, var(--neutro));
-  font-weight: 600;
-}
-
-.categoria:hover span { box-shadow: inset 0 0 0 2px var(--tinta); }
-.categoria input:checked + span { background: var(--tinta); color: var(--papel); }
-.categoria input:focus-visible + span { outline: 3px solid var(--azul); outline-offset: 2px; }
-
-@media (min-width: 1000px) {
-  .categorias { flex-wrap: wrap; overflow: visible; }
-}
-
-/* Carrinho */
-
+/* Botão fixo no canto da tela. */
 .ver-carrinho {
   display: flex;
   position: fixed;
@@ -581,25 +658,7 @@ html:has(dialog[open]) { overflow: hidden; }
   50% { transform: scale(1.35); }
 }
 
-.card .colocar {
-  position: absolute;
-  z-index: 1;
-  right: 10px;
-  bottom: 10px;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: var(--tinta);
-  color: var(--papel);
-  font-size: 1.75rem;
-  line-height: 1;
-  transition: transform 0.15s;
-}
-
-.card .colocar:hover { background: var(--amarelo); color: var(--tinta); }
-.card .colocar:active { transform: scale(0.9); }
-.colocar:disabled, .comprar:disabled { opacity: 0.4; pointer-events: none; }
-
+/* Aviso de produto adicionado, logo acima do botão do carrinho. */
 .recado {
   position: fixed;
   z-index: 2;
@@ -616,16 +675,7 @@ html:has(dialog[open]) { overflow: hidden; }
 
 .recado:not(.mostrar) { visibility: hidden; opacity: 0; transform: translateY(8px); }
 
-/* Espaço para o botão do carrinho não cobrir o fim do rodapé no celular. */
-.rodape-base { padding-bottom: 96px; }
-
-.acoes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
-.acoes .botao { flex: 1 1 180px; min-height: 52px; }
-.acoes form { display: contents; }
-.ficha .colocar { background: var(--tinta); color: var(--papel); }
-.ficha .colocar:hover { background: var(--azul); }
-.comprar { background: var(--amarelo); }
-
+/* Gaveta: o carrinho abre deslizando da direita. */
 .gaveta {
   width: min(440px, 100%);
   max-width: none;
@@ -670,26 +720,26 @@ html:has(dialog[open]) { overflow: hidden; }
 
 .quantidade button:hover { background: var(--azul); color: var(--papel); }
 .quantidade button:disabled { opacity: 0.4; pointer-events: none; }
-.quantidade .tirar:hover { background: var(--oferta); }
-
-.numero { min-width: 2.5ch; font-weight: 700; text-align: center; }
 .quantidade .tirar { width: auto; margin-left: auto; padding-inline: 14px; border-radius: 999px; font-size: 1rem; }
+.quantidade .tirar:hover { background: var(--oferta); }
+.numero { min-width: 2.5ch; font-weight: 700; text-align: center; }
 
 .fechamento { padding: 16px 24px 0; border-top: 1px solid var(--neutro); }
-.voltar { padding: 10px 24px 24px; }
-.voltar .botao { width: 100%; min-height: 52px; }
 .total { display: flex; align-items: baseline; justify-content: space-between; font-size: 1.125rem; font-weight: 650; }
 .total strong { font-size: 1.75rem; font-weight: 850; letter-spacing: -0.02em; }
-
 .finalizar { width: 100%; min-height: 52px; margin-top: 14px; background: var(--amarelo); font-size: 1.125rem; }
+.voltar { padding: 10px 24px 24px; }
+.voltar .botao { width: 100%; min-height: 52px; }
 
-/* Janela de compra */
+@media (min-width: 480px) {
+  .gaveta { border-radius: 28px 0 0 28px; }
+}
+
+/* 11. Compra e QR code */
 
 .compra { width: min(780px, 100% - 32px); }
 .compra-grade { display: grid; }
 .pedido { padding: 28px 24px 24px; }
-.compra h2 { font-size: 1.875rem; font-weight: 850; line-height: 1.1; letter-spacing: -0.02em; }
-.pedido h2 { padding-right: 56px; }
 .pedido .total { margin-top: 8px; }
 
 .resumo { margin: 16px 0; padding: 0; list-style: none; }
@@ -701,10 +751,16 @@ html:has(dialog[open]) { overflow: hidden; }
 .pagamento .botao { width: 100%; min-height: 52px; background: var(--tinta); color: var(--papel); font-size: 1.125rem; }
 .pagamento .botao:hover { background: var(--azul); }
 
+/* Fundo branco em volta do QR code: a câmera precisa dessa margem para ler. */
+.qr { padding: 14px; border-radius: 20px; background: var(--papel); }
+.qr img { width: 200px; height: 200px; background: var(--neutro); }
+
+/* Pedido confirmado. */
 .pronto { display: grid; justify-items: center; gap: 12px; padding: 56px 28px 40px; text-align: center; }
-.pronto h2:focus { outline: none; box-shadow: none; }
+.pronto .titulo-janela { padding-right: 0; }
 .pronto p { max-width: 40ch; }
 .pronto .botao { min-height: 52px; margin-top: 8px; padding-inline: 28px; background: var(--amarelo); }
+.pronto .botao:hover { background: var(--azul); }
 
 .pronto::before {
   content: "✓" / "";
@@ -718,24 +774,77 @@ html:has(dialog[open]) { overflow: hidden; }
   font-weight: 850;
 }
 
-/* Fundo branco em volta do QR code: a câmera precisa dessa margem para ler. */
-.qr { padding: 14px; border-radius: 20px; background: var(--papel); }
-.qr img { width: 200px; height: 200px; background: var(--neutro); }
-
-@media (min-width: 480px) {
-  .gaveta { border-radius: 28px 0 0 28px; }
-}
-
 @media (min-width: 700px) {
-  .rodape-base { padding-bottom: 20px; }
   .compra-grade { grid-template-columns: 1.25fr 1fr; }
   .pedido { padding: 40px 32px; }
   .pagamento { align-content: center; padding: 72px 32px 32px; }
 }
 
-/* Página de contato */
+/* 12. Gráficos */
 
-.subtitulo { max-width: 34ch; margin-top: 16px; color: #dfe3ff; font-size: 1.25rem; }
+.painel-corpo { padding: 28px 20px 32px; }
+
+/* Os quatro números de destaque. */
+.numeros { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 20px 0 24px; }
+.numeros div { padding: 14px 16px; border-radius: 16px; background: var(--neutro); }
+.numeros dt { color: var(--suave); font-size: 0.9375rem; }
+.numeros dd { margin: 2px 0 0; font-size: 1.75rem; font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; }
+
+.abas { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 24px; background: var(--neutro); }
+.abas button { min-height: 40px; padding-inline: 16px; border-radius: 999px; background: none; color: var(--tinta); font-weight: 650; }
+.abas button:hover { background: var(--papel); }
+.abas [aria-pressed="true"], .abas [aria-pressed="true"]:hover { background: var(--tinta); color: var(--papel); }
+
+.grafico-titulo { margin: 20px 0 8px; font-weight: 700; }
+.grafico { position: relative; height: 560px; }
+.grafico-aviso { margin-top: 8px; color: var(--suave); }
+.grafico-aviso:empty { display: none; }
+
+.tabela { margin-top: 16px; }
+.tabela summary { display: flex; align-items: center; min-height: 44px; font-weight: 700; cursor: pointer; }
+.tabela table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.tabela :is(th, td) { padding: 8px 6px; border-bottom: 1px solid var(--neutro); text-align: right; }
+.tabela :is(th, td):first-child { text-align: left; }
+.tabela th { color: var(--suave); font-weight: 650; }
+
+@media (min-width: 700px) {
+  .numeros { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .painel-corpo { padding: 40px; }
+}
+
+/* 13. Frete */
+
+.frete { width: min(560px, 100% - 32px); }
+.frete-corpo { display: grid; gap: 14px; padding: 28px 24px 32px; }
+.frete-corpo .painel-sub { margin-top: -6px; }
+
+.localizar { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; background: var(--tinta); color: var(--papel); font-size: 1.0625rem; }
+.localizar svg { width: 22px; height: 22px; }
+
+.frete-estado { display: grid; gap: 6px; font-weight: 700; }
+.frete-estado select { min-height: 48px; padding: 10px 14px; border: 0; border-radius: 12px; background: var(--neutro); color: var(--tinta); font: inherit; font-weight: 400; }
+
+.frete-situacao { color: var(--suave); }
+.frete-situacao:empty { display: none; }
+
+.frete-resultado { display: grid; gap: 10px; padding-top: 4px; }
+.opcoes-frete { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.opcoes-frete li { display: grid; grid-template-columns: 1fr auto; gap: 0 12px; padding: 14px 16px; border-radius: 16px; background: var(--neutro); }
+.opcoes-frete .nome { font-size: 1.125rem; }
+.opcoes-frete .prazo { color: var(--suave); }
+.opcoes-frete .valor { grid-row: 1 / 3; grid-column: 2; align-self: center; font-size: 1.5rem; font-weight: 850; letter-spacing: -0.02em; }
+
+/* 14. Login */
+
+.login { width: min(480px, 100% - 32px); }
+.login-corpo { padding: 32px 24px; }
+.login .observacao { margin-top: 6px; }
+.login .enviar { justify-self: stretch; }
+#login-pronto p { margin-top: 8px; }
+.mostrar-senha { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+.formulario .mostrar-senha input { width: 20px; height: 20px; min-height: 0; padding: 0; accent-color: var(--azul); }
+
+/* 15. Página de contato */
 
 /* Banner: o fone num arco, como na vitrine, e uma conversa entre cliente e loja. */
 .banner-contato { position: relative; height: 220px; }
@@ -776,32 +885,14 @@ html:has(dialog[open]) { overflow: hidden; }
 .contato { display: grid; gap: 32px; margin-top: 40px; }
 .contato h2 { font-size: 1.75rem; font-weight: 850; line-height: 1.1; letter-spacing: -0.02em; }
 
-.formulario { display: grid; gap: 6px; margin-top: 12px; }
-.formulario label { margin-top: 10px; font-weight: 700; }
-
-.formulario :is(input, select, textarea) {
-  width: 100%;
-  min-height: 48px;
-  padding: 10px 14px;
-  border: 2px solid transparent;
-  border-radius: 12px;
-  background: var(--neutro);
-  color: var(--tinta);
-  font: inherit;
-}
-
-.formulario textarea { resize: vertical; }
-.formulario :is(input, select, textarea):focus { background: var(--papel); }
-.formulario :user-invalid { border-color: var(--oferta); }
-
-.enviar { justify-self: start; min-height: 52px; margin-top: 16px; padding-inline: 28px; background: var(--amarelo); font-size: 1.125rem; }
-.nota { color: var(--suave); font-size: 0.9375rem; }
-
+/* Confirmação depois de enviar a mensagem. */
 .enviado { display: grid; justify-items: start; gap: 10px; margin-top: 16px; padding: 28px; border-radius: 24px; background: var(--cor); }
 .enviado h3 { font-size: 1.5rem; font-weight: 800; line-height: 1.2; }
 .enviado .botao { background: var(--papel); }
+.enviado .botao:hover { background: var(--azul); }
 .enviado:focus { outline: none; }
 
+/* Quadros de atendimento, horário e redes sociais. */
 .contatos { display: grid; align-content: start; gap: 14px; }
 .bloco { padding: 22px 24px; border-radius: 24px; background: var(--cor); }
 .contato .bloco h2 { margin-bottom: 6px; font-size: 1.25rem; }
@@ -829,19 +920,20 @@ html:has(dialog[open]) { overflow: hidden; }
 .redes a:hover { background: var(--tinta); color: var(--papel); }
 .redes svg { width: 22px; height: 22px; }
 
+/* Lojas e mapa (Leaflet). */
 .local { display: grid; grid-column: 1 / -1; gap: 20px; padding: 24px; border-radius: 28px; background: var(--cor); }
-.local .nota { margin-top: 6px; }
+.local .observacao { margin-top: 6px; }
+
+.lojas { display: grid; gap: 8px; margin: 16px 0 0; padding: 0; list-style: none; }
+.botao-loja { display: grid; width: 100%; padding: 12px 16px; border-radius: 16px; background: var(--papel); color: var(--tinta); text-align: left; }
+.botao-loja span { color: var(--suave); }
+.botao-loja:hover { box-shadow: inset 0 0 0 2px var(--tinta); }
 
 /* O z-index cria uma camada própria: as camadas do Leaflet não passam por cima do cabeçalho fixo. */
 .mapa { z-index: 0; width: 100%; height: 340px; border-radius: 20px; background: var(--papel); font: inherit; }
 .mapa.sem-mapa { display: grid; place-items: center; padding: 24px; color: var(--suave); text-align: center; }
 .pino { filter: drop-shadow(0 6px 5px rgb(12 20 69 / 0.35)); }
 .leaflet-popup-content { margin: 12px 16px; color: var(--tinta); font: inherit; line-height: 1.4; }
-
-.lojas { display: grid; gap: 8px; margin: 16px 0 0; padding: 0; list-style: none; }
-.botao-loja { display: grid; width: 100%; padding: 12px 16px; border-radius: 16px; background: var(--papel); color: var(--tinta); text-align: left; }
-.botao-loja span { color: var(--suave); }
-.botao-loja:hover { box-shadow: inset 0 0 0 2px var(--tinta); }
 
 @media (min-width: 1000px) {
   .banner-contato { height: 360px; }
@@ -850,7 +942,7 @@ html:has(dialog[open]) { overflow: hidden; }
   .mapa { height: 420px; }
 }
 
-/* Página sobre nós */
+/* 16. Página sobre nós */
 
 .sobre { margin-top: 48px; }
 .sobre > section + section { margin-top: 64px; }
@@ -867,76 +959,31 @@ html:has(dialog[open]) { overflow: hidden; }
 .equipe p { color: var(--suave); }
 .equipe strong { display: block; color: var(--tinta); font-size: 1.25rem; }
 
-/* Gráficos */
+/* 17. Rodapé */
 
-.prateleira-topo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; margin-bottom: 16px; }
-.prateleira-topo .titulo-secao { margin: 0; }
-.graficos-botao { display: inline-flex; align-items: center; gap: 8px; background: var(--tinta); color: var(--papel); }
-.graficos-botao svg { width: 20px; height: 20px; }
+.rodape { margin-top: 64px; border-top: 14px solid var(--amarelo); background: var(--tinta); color: var(--papel); }
+.rodape :focus-visible { outline-color: var(--amarelo); box-shadow: none; }
+.rodape-grade { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; padding-block: 40px 32px; }
+.rodape-grade > :first-child { grid-column: 1 / -1; }
+.rodape .logo .emblema { width: 30px; height: 30px; }
+.rodape h2 { margin-bottom: 8px; color: var(--amarelo); font-size: 1rem; font-weight: 700; }
+.rodape ul { margin: 0; padding: 0; list-style: none; }
+.rodape li + li { margin-top: 4px; }
+.rodape a { color: var(--papel); }
+.rodape a:hover { color: var(--amarelo); }
 
-.painel-corpo { padding: 28px 20px 32px; }
-.painel-corpo h2 { padding-right: 56px; font-size: 1.875rem; font-weight: 850; line-height: 1.1; letter-spacing: -0.02em; }
-.painel-sub { margin-top: 6px; color: var(--suave); }
-
-.numeros { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 20px 0 24px; }
-.numeros div { padding: 14px 16px; border-radius: 16px; background: var(--neutro); }
-.numeros dt { color: var(--suave); font-size: 0.9375rem; }
-.numeros dd { margin: 2px 0 0; font-size: 1.75rem; font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; }
-
-.abas { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 24px; background: var(--neutro); }
-.abas button { min-height: 40px; padding-inline: 16px; border-radius: 999px; background: none; color: var(--tinta); font-weight: 650; }
-.abas button:hover { background: var(--papel); }
-.abas [aria-pressed="true"], .abas [aria-pressed="true"]:hover { background: var(--tinta); color: var(--papel); }
-
-.grafico-titulo { margin: 20px 0 8px; font-weight: 700; }
-.grafico { position: relative; height: 560px; }
-.grafico-aviso:empty { display: none; }
-.grafico-aviso { margin-top: 8px; color: var(--suave); }
-
-.tabela { margin-top: 16px; }
-.tabela summary { display: flex; align-items: center; min-height: 44px; font-weight: 700; cursor: pointer; }
-.tabela table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-.tabela :is(th, td) { padding: 8px 6px; border-bottom: 1px solid var(--neutro); text-align: right; }
-.tabela :is(th, td):first-child { text-align: left; }
-.tabela th { color: var(--suave); font-weight: 650; }
+/* No celular, o espaço embaixo evita que o botão do carrinho cubra o fim do rodapé. */
+.rodape-base { padding-block: 20px 96px; border-top: 1px solid rgb(255 255 255 / 0.2); color: #c9cde8; font-size: 0.9375rem; }
 
 @media (min-width: 700px) {
-  .numeros { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .painel-corpo { padding: 40px; }
+  .rodape { margin-top: 96px; }
+  .rodape-grade { grid-template-columns: 2fr repeat(3, 1fr); padding-block: 56px 40px; }
+  .rodape-grade > :first-child { grid-column: auto; }
+  .rodape-base { padding-bottom: 20px; }
 }
 
-/* Frete */
+/* 18. Menos movimento: para quem pediu no sistema, as animações e transições param. */
 
-.frete-botao { justify-self: start; min-height: 40px; margin-top: 10px; padding: 6px 16px; background: var(--amarelo); }
-.frete { width: min(560px, 100% - 32px); }
-.frete-corpo { display: grid; gap: 14px; padding: 28px 24px 32px; }
-.frete-corpo h2 { padding-right: 56px; font-size: 1.875rem; font-weight: 850; line-height: 1.1; letter-spacing: -0.02em; }
-.frete-corpo .painel-sub { margin-top: -6px; }
-
-.localizar { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; background: var(--tinta); color: var(--papel); font-size: 1.0625rem; }
-.localizar svg { width: 22px; height: 22px; }
-
-.frete-estado { display: grid; gap: 6px; font-weight: 700; }
-.frete-estado select { min-height: 48px; padding: 10px 14px; border: 0; border-radius: 12px; background: var(--neutro); color: var(--tinta); font: inherit; font-weight: 400; }
-
-.frete-situacao { color: var(--suave); }
-.frete-situacao:empty { display: none; }
-
-.frete-resultado { display: grid; gap: 10px; padding-top: 4px; }
-.opcoes-frete { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.opcoes-frete li { display: grid; grid-template-columns: 1fr auto; gap: 0 12px; padding: 14px 16px; border-radius: 16px; background: var(--neutro); }
-.opcoes-frete .nome { font-size: 1.125rem; }
-.opcoes-frete .prazo { color: var(--suave); }
-.opcoes-frete .valor { grid-row: 1 / 3; grid-column: 2; align-self: center; font-size: 1.5rem; font-weight: 850; letter-spacing: -0.02em; }
-
-/* Login */
-
-.login { width: min(480px, 100% - 32px); }
-.login-corpo { padding: 32px 24px; }
-.login-corpo h2 { padding-right: 56px; font-size: 1.875rem; font-weight: 850; line-height: 1.1; letter-spacing: -0.02em; }
-.login-corpo h2:focus { outline: none; }
-.login .nota { margin-top: 6px; }
-.login .enviar { justify-self: stretch; }
-#login-pronto p { margin-top: 8px; }
-.mostrar-senha { display: flex; align-items: center; gap: 8px; font-weight: 600; }
-.formulario .mostrar-senha input { width: 20px; height: 20px; min-height: 0; padding: 0; accent-color: var(--azul); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
