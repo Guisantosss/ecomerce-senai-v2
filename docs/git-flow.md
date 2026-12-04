@@ -26,6 +26,29 @@ git push -u origin feature/nome-da-tarefa
 
 No GitHub, abra um pull request (pedido para juntar o código) de `feature/nome-da-tarefa` para `develop`. O colega revisa, aprova e faz o merge.
 
+Depois do merge, **a branch da tarefa continua no GitHub**. Assim cada feature fica separada e fácil de achar na aba **Branches** do repositório.
+
+## Features do projeto
+
+São 35 branches `feature/`, uma por tarefa, agrupadas aqui pela parte do site:
+
+| Parte do site | Branches `feature/` |
+|---|---|
+| Documentação e fluxo | `documentacao`, `git-flow`, `link-do-projeto`, `guia-do-site`, `organiza-documentacao`, `features-no-github` |
+| Produtos e API | `teste-da-api`, `cards-dos-produtos`, `estilo-dos-cards`, `limite-de-20` |
+| Cabeçalho e rodapé | `cabecalho`, `rodape`, `menu-em-telas-pequenas`, `cabecalho-em-telas-estreitas` |
+| Busca, vitrine e carrossel | `formulario-de-busca`, `busca-no-javascript`, `carrossel`, `impacto-visual`, `visual-novo` |
+| Benefícios e filtro (Amaral) | `faixa-de-beneficios`, `filtro-por-categoria` |
+| Carrinho e compra | `carrinho-de-compra`, `modal-de-comprar`, `api-qrcode`, `estilo-da-compra`, `tres-botoes-da-compra` |
+| Frete | `calculo-do-frete`, `frete-na-compra` |
+| Contato e mapa | `pagina-de-contato`, `mapa-leaflet` |
+| Sobre nós | `pagina-sobre-nos` |
+| Gráficos | `graficos-das-categorias` |
+| Login | `tela-de-login` |
+| Organização do código | `organiza-css`, `organiza-js` |
+
+Cada branch termina no último commit da tarefa e já está juntada na `develop`. Para ver o que uma feature mudou, abra a branch no GitHub ou rode `git log develop..feature/nome` (vazio quer dizer "já juntada") e `git show` nos commits dela.
+
 ## Fechar um epic
 
 Troque `x.y.z` pelo número da versão.
