@@ -2,7 +2,12 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const Api = require("../js/api.js");
-const { CATEGORIAS, resumirCategorias } = require("../js/dados.js");
+const { CATEGORIAS, precoFinal, resumirCategorias } = require("../js/dados.js");
+
+test("o preço final aplica o desconto", () => {
+  assert.equal(precoFinal({ price: 200, discountPercentage: 25 }), 150);
+  assert.equal(precoFinal({ price: 9.99, discountPercentage: 0 }), 9.99);
+});
 
 test("resume por categoria: quantidade, preço médio com desconto e nota média", () => {
   const produtos = [
