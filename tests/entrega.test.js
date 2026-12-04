@@ -33,6 +33,11 @@ test("na mesma cidade da loja, a entrega expressa chega no dia seguinte", () => 
   assert.equal(cotar(km)[1].dias, 1);
 });
 
+test("o prazo vira uma frase", () => {
+  assert.equal(Entrega.prazo(1), "Chega amanhã");
+  assert.equal(Entrega.prazo(4), "Chega em até 4 dias úteis");
+});
+
 test("todos os 27 estados têm coordenadas válidas e todas as lojas têm endereço", () => {
   assert.equal(Object.keys(ESTADOS).length, 27);
   for (const { lat, lon } of Object.values(ESTADOS)) assert.ok(Math.abs(lat) <= 35 && lon < -30 && lon > -75);

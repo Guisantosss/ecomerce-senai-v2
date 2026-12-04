@@ -4,7 +4,7 @@
 
 Catálogo de produtos feito com HTML, CSS e JavaScript puro. Os produtos vêm da API pública [DummyJSON](https://dummyjson.com/docs/products), o QR code da compra vem da API [goQR](https://goqr.me/api/) os gráficos usam o [Chart.js](https://www.chartjs.org/), e o mapa usa o [Leaflet](https://leafletjs.com/) com o OpenStreetMap.
 
-- **Versão:** 0.11.2 ([histórico](CHANGELOG.md))
+- **Versão:** 0.11.3 ([histórico](CHANGELOG.md))
 - **Site:** https://guisantosss.github.io/ecomerce-senai-v2/
 - **Código:** https://github.com/Guisantosss/ecomerce-senai-v2
 - **Equipe:** G Santos e Amaral
@@ -48,7 +48,7 @@ O trabalho está dividido em epics, que o professor publica como issues. Cada en
 - Página sobre nós com a história, os pilares e a equipe.
 - Gráficos com a quantidade, o preço médio e a nota média de cada categoria.
 - Login de exercício pelo botão com o emblema da loja.
-- Cálculo do frete pela localização do navegador ou pelo estado.
+- Cálculo do frete pela localização do navegador ou pelo estado, somado no total da compra.
 - Mapa das lojas com Leaflet e pinos com o emblema da loja.
 
 ## Como abrir

@@ -59,7 +59,9 @@ const Entrega = (() => {
     ];
   }
 
-  return { LOJAS, ESTADOS, distanciaKm, lojaMaisPerto, cotar };
+  const prazo = (dias) => (dias === 1 ? "Chega amanhã" : `Chega em até ${dias} dias úteis`);
+
+  return { LOJAS, ESTADOS, distanciaKm, lojaMaisPerto, cotar, prazo };
 })();
 
 // Permite usar este arquivo nos testes.
