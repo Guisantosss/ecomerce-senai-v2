@@ -1,5 +1,12 @@
 # Histórico de versões
 
+## 0.11.2: Organização do código (04/12/2026)
+
+- CSS organizado em 18 seções com índice, sem regras repetidas.
+- JavaScript com ferramentas comuns em comum.js, cada arquivo de tela fechado em si mesmo e o preço com desconto calculado num lugar só.
+- Correção: a nota dos produtos voltou ao tamanho normal de letra.
+- README com imagem do site.
+
 ## 0.11.1: Documentação (04/12/2026)
 
 - Guia de como o site funciona, com roteiro de apresentação e perguntas comuns.
