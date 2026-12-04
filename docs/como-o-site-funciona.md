@@ -30,7 +30,7 @@ As três têm o mesmo **cabeçalho** (logo, menu e botão Entrar) e o mesmo **ro
 | `css/` | `estilo.css`, o visual de todas as páginas |
 | `js/` | Um arquivo por assunto (lista completa na seção 7) |
 | `img/` | Fotos da vitrine e do carrossel, emblema, pino do mapa e imagens da equipe |
-| `tests/` | Os 40 testes automáticos |
+| `tests/` | Os 41 testes automáticos |
 | `docs/` | Documentação: git-flow, teste da API e este guia |
 
 ---
@@ -53,6 +53,10 @@ Vale entender estas antes de ver cada parte.
 - um com as **regras**, que não mexe na tela e pode ser testado sozinho (`carrinho.js`, `entrega.js`, `conta.js`, `dados.js`, `api.js`);
 - outro que **liga as regras à tela** (`compra.js`, `frete.js`, `login.js`, `app.js`).
 
+**Cada arquivo de tela é fechado em si mesmo.** O código fica dentro de `(() => { ... })()`, uma função que roda na hora e guarda as variáveis só para ela. Assim, um arquivo não mexe sem querer nas variáveis de outro. A única exceção é o carrinho: ele devolve o objeto `Compra`, com as três ações que a página de produtos usa (`Compra.colocar`, `Compra.abrirCarrinho` e `Compra.abrir`).
+
+**Ferramentas comuns.** O `comum.js` guarda o que vários arquivos usam: `$` (atalho para achar um elemento), `clonar` (copia um `<template>`), os formatos de dinheiro e de nota, e `novoPedido` (cancela um pedido antigo à API).
+
 **`<template>`.** Um pedaço de HTML guardado na página que não aparece na tela. O JavaScript faz uma cópia (*clonar*), preenche e coloca na tela. É assim que nascem os cards, os itens do carrinho e as linhas do resumo.
 
 **`textContent`, nunca `innerHTML`.** Todo texto que vem da API entra com `textContent`, que trata tudo como texto puro. Se um nome de produto tivesse código escondido, ele apareceria como letras e não rodaria. Isso protege contra um ataque chamado XSS.
@@ -60,6 +64,8 @@ Vale entender estas antes de ver cada parte.
 **`<dialog>`.** A tag do HTML para janelas que abrem por cima da página (os "modais"). A página inicial tem seis: detalhes, carrinho, compra, gráficos, frete e login. O navegador cuida do fundo escuro, de travar a página atrás e de fechar com a tecla Esc.
 
 **`localStorage`.** Uma memória pequena do navegador, que continua lá depois de fechar a página. O site guarda nela o carrinho (`gondola-carrinho`) e o e-mail do login (`gondola-conta`). Ela fica só no computador da pessoa: nada vai para servidor.
+
+**O CSS tem um índice.** O `estilo.css` começa com a lista das suas 18 seções, na ordem em que as partes aparecem na tela: cores, base, peças comuns (botão, janela, formulário), cabeçalho, topo, carrossel, benefícios, prateleira, detalhes, carrinho, compra, gráficos, frete, login, contato, sobre, rodapé e "menos movimento".
 
 **Tokens de cor.** No topo do `estilo.css`, as cores têm nome: `--tinta` (azul-escuro do texto), `--azul`, `--amarelo`, `--oferta` (vermelho do desconto), `--papel` (branco) e `--neutro` (cinza-azulado). Cada grupo de categorias tem uma cor clara, escolhida pelo atributo `data-cor` (rosa, lilás, mel, verde, céu, laranja, água).
 
@@ -225,13 +231,14 @@ O botão **Ver em gráficos** abre o painel "A prateleira em números":
 | Arquivo | Tipo | O que faz |
 |---|---|---|
 | `api.js` | Regra | Pedidos à DummyJSON: listar, buscar, por categoria, por código e todos. Limite de 20, prazo de 10 s e mensagens de erro |
-| `dados.js` | Regra | As 24 categorias com nome em português e cor, as 41 palavras da busca, `traduzir` e `resumirCategorias` |
+| `dados.js` | Regra | As 24 categorias com nome em português e cor, as 41 palavras da busca, `traduzir`, `precoFinal` (preço com desconto) e `resumirCategorias` |
 | `carrinho.js` | Regra | Adicionar, mudar a quantidade, respeitar o estoque, somar em centavos e guardar no navegador |
 | `qrcode.js` | Regra | Monta o endereço da imagem do QR code na API goQR |
 | `entrega.js` | Regra | As 3 lojas, as 27 capitais, a distância (Haversine) e o preço do frete |
 | `conta.js` | Regra | Login de exercício: primeiro nome, entrar, sair (guarda só o e-mail) |
+| `comum.js` | Ferramenta | `$`, `clonar`, formatos de número e `novoPedido`, usados pelos arquivos de tela |
 | `app.js` | Tela | Busca, filtro, cards e janela de detalhes |
-| `compra.js` | Tela | Botão e gaveta do carrinho, aviso de produto adicionado e janela de compra |
+| `compra.js` | Tela | Botão e gaveta do carrinho, aviso de produto adicionado e janela de compra. Devolve o objeto `Compra` |
 | `graficos.js` | Tela | Painel de gráficos com Chart.js |
 | `frete.js` | Tela | Modal do frete com a localização ou o estado |
 | `carrossel.js` | Tela | Carrossel de destaques |
@@ -239,7 +246,7 @@ O botão **Ver em gráficos** abre o painel "A prateleira em números":
 | `mapa.js` | Tela | Mapa das lojas com Leaflet |
 | `login.js` | Tela | Botão Entrar e janela de login |
 
-**A ordem dos scripts importa.** Os arquivos são carregados um depois do outro no fim do HTML, e um arquivo de tela só funciona se as regras que ele usa já foram carregadas antes. Por exemplo, `api.js` e `dados.js` vêm antes de `app.js`.
+**A ordem dos scripts importa.** Os arquivos são carregados um depois do outro no fim do HTML, e um arquivo de tela só funciona se as regras que ele usa já foram carregadas antes. Por exemplo, `api.js`, `dados.js` e `comum.js` vêm antes de `app.js`.
 
 **Bibliotecas de fora** (Chart.js e Leaflet) vêm de sites de CDN (servidores que entregam bibliotecas prontas), com uma versão fixa e um código de segurança (`integrity`). Se alguém alterar o arquivo no CDN, o navegador se recusa a rodar.
 
@@ -247,14 +254,14 @@ O botão **Ver em gráficos** abre o painel "A prateleira em números":
 
 ## 8. Testes automáticos
 
-Com Node 22 ou mais novo, `npm test` roda os **40 testes** (`node --test`). Alguns chamam a API de verdade; outros usam uma API "de mentira" para simular falhas, como falta de internet e lentidão.
+Com Node 22 ou mais novo, `npm test` roda os **41 testes** (`node --test`). Alguns chamam a API de verdade; outros usam uma API "de mentira" para simular falhas, como falta de internet e lentidão.
 
 | Arquivo | Testes | O que confere |
 |---|---|---|
 | `api.test.js` | 13 | Lista de 20, busca, categoria, código, erro 404, sem internet, API lenta, tradução das palavras |
 | `carrinho.test.js` | 7 | Somar, não passar do estoque, tirar item, total em centavos |
 | `qrcode.test.js` | 3 | Texto do pedido, endereço com acento e símbolo, a API devolve uma imagem |
-| `graficos.test.js` | 3 | Resumo por categoria e toda categoria traduzida |
+| `graficos.test.js` | 4 | Preço com desconto, resumo por categoria e toda categoria traduzida |
 | `entrega.test.js` | 5 | Distância SP–RJ (cerca de 360 km), loja mais perto, frete cresce com a distância |
 | `conta.test.js` | 3 | Primeiro nome e que só o e-mail é guardado |
 | `paginas.test.js` | 6 | Cabeçalho, rodapé e login iguais nas três páginas, e nenhum link quebrado |
@@ -305,7 +312,7 @@ O Epic 08 saiu antes dos Epics 06 e 07. Por isso, a partir da 0.6.0, o número d
 6. **Ver em gráficos:** troque as abas e explique a escala do preço.
 7. **Entrar:** faça login e mostre o "Olá" no cabeçalho. Explique que só o e-mail é guardado.
 8. **Contato:** mostre o formulário e o mapa. Clique numa loja da lista para o mapa ir até ela.
-9. **GitHub:** mostre **Insights > Network** (as branches e merges) e as **Tags** (uma por versão). Se quiser, rode `npm test` e mostre os 40 testes passando.
+9. **GitHub:** mostre **Insights > Network** (as branches e merges) e as **Tags** (uma por versão). Se quiser, rode `npm test` e mostre os 41 testes passando.
 
 ## 11. Perguntas que o professor pode fazer
 
@@ -340,7 +347,7 @@ Segurança. Com `textContent`, um texto vindo da API nunca vira código na pági
 Cada parte avisa o que houve: a lista mostra "Tentar de novo", o QR code e o mapa mostram um aviso, e o frete pede o estado.
 
 **Como vocês sabem que funciona?**
-Pelos 40 testes automáticos e pelos testes no navegador, no computador e no celular, antes de cada versão.
+Pelos 41 testes automáticos e pelos testes no navegador, no computador e no celular, antes de cada versão.
 
 **Por que o Epic 08 veio antes do 06 e do 07?**
 Ele chegou primeiro para a equipe. A tabela do README mostra qual versão tem cada epic.
