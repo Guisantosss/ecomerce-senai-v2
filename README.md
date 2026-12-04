@@ -48,7 +48,7 @@ O trabalho está dividido em epics, que o professor publica como issues. Cada en
 - Página sobre nós com a história, os pilares e a equipe.
 - Gráficos com a quantidade, o preço médio e a nota média de cada categoria.
 - Login de exercício pelo botão com o emblema da loja.
-- Cálculo do frete pela localização do navegador ou pelo estado.
+- Cálculo do frete pela localização do navegador ou pelo estado, somado no total da compra.
 - Mapa das lojas com Leaflet e pinos com o emblema da loja.
 
 ## Como abrir

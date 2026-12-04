@@ -16,6 +16,13 @@ test("o resumo do pedido traz número, itens, total e o aviso de simulação", (
   assert.match(Carrinho.resumo(Carrinho.adicionar([], fone), 1), /1 item,/);
 });
 
+test("com a entrega, o resumo mostra o frete e soma no total", () => {
+  const itens = Carrinho.adicionar([], fone);
+  const texto = Carrinho.resumo(itens, 7, { nome: "Expressa", centavos: 1250 });
+  assert.match(texto, /entrega expressa US\$\s12,50/);
+  assert.match(texto, /total US\$\s32,50/);
+});
+
 test("o endereço leva o texto inteiro, com acento e símbolo", () => {
   const texto = "Gôndola, pedido 1: total US$ 9,99 & mais";
   const endereco = new URL(QrCode.endereco(texto));

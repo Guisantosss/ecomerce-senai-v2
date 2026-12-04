@@ -193,17 +193,9 @@
     <form method="dialog"><button class="fechar" aria-label="Fechar">×</button></form>
     <div class="frete-corpo">
       <h2 id="frete-titulo" class="titulo-janela">Calcular o frete</h2>
-      <p class="painel-sub">Achamos a loja mais perto de você e mostramos o preço e o prazo da entrega. Sua localização não é guardada.</p>
-      <button type="button" id="usar-localizacao" class="botao localizar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Usar minha localização</button>
-      <label class="frete-estado">Ou escolha seu estado
-        <select id="estado"><option value="">Selecione o estado</option></select>
-      </label>
-      <p id="frete-situacao" class="frete-situacao" role="status"></p>
-      <div id="frete-resultado" class="frete-resultado" hidden>
-        <p id="frete-origem"></p>
-        <ul id="opcoes-frete" class="opcoes-frete"></ul>
-        <p class="observacao">Valores de exercício, calculados pela distância em linha reta até a loja.</p>
-      </div>
+      <p class="painel-sub">Achamos a loja mais perto de você e mostramos o preço e o prazo da entrega. A entrega escolhida aqui já vale quando você finalizar a compra.</p>
+      <div id="frete-calculo"></div>
+      <p class="observacao">Valores de exercício, calculados pela distância em linha reta até a loja. Sua localização não é guardada.</p>
     </div>
   </dialog>
 
@@ -242,17 +234,28 @@
       <div class="pedido">
         <h2 id="compra-titulo" class="titulo-janela">Finalizar a compra</h2>
         <ul id="resumo" class="resumo"></ul>
-        <p class="total">Total <strong id="total-compra"></strong></p>
+        <section class="entrega" aria-labelledby="entrega-titulo">
+          <h3 id="entrega-titulo">Entrega</h3>
+          <div id="compra-frete"></div>
+        </section>
+        <dl class="totais">
+          <div><dt>Produtos</dt><dd id="subtotal-compra"></dd></div>
+          <div><dt>Frete</dt><dd id="frete-compra"></dd></div>
+          <div class="total-final"><dt>Total</dt><dd id="total-compra"></dd></div>
+        </dl>
       </div>
       <div class="pagamento">
-        <div id="qr" class="qr"><img id="qrcode" alt="QR code com o resumo do pedido" width="200" height="200"></div>
+        <p id="sem-entrega" class="sem-entrega">Escolha a entrega para gerar o QR code do pagamento.</p>
+        <p id="a-pagar" class="a-pagar" hidden>Total a pagar <strong></strong></p>
+        <div id="qr" class="qr" hidden><img id="qrcode" alt="QR code com o resumo do pedido" width="200" height="200"></div>
         <p id="sem-qr" hidden>O QR code não carregou. Confira sua internet e abra a compra de novo.</p>
         <p>Aponte a câmera do celular para ver o resumo do pedido. Pagamento simulado: nada é cobrado.</p>
-        <button type="button" id="concluir" class="botao">Concluir compra</button>
+        <button type="button" id="concluir" class="botao" disabled>Concluir compra</button>
       </div>
     </div>
     <div id="pronto" class="pronto" data-cor="verde" hidden>
       <h2 class="titulo-janela" tabindex="-1">Pedido <span id="numero"></span> confirmado</h2>
+      <p id="pronto-entrega" class="pronto-entrega"></p>
       <p>Obrigado pela compra! Como este site é um exercício, nada foi cobrado nem será entregue.</p>
       <form method="dialog"><button class="botao">Continuar comprando</button></form>
     </div>
@@ -342,8 +345,21 @@
     </li>
   </template>
 
+  <template id="modelo-calculo-frete">
+    <div class="calculo-frete">
+      <button type="button" class="botao localizar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Usar minha localização</button>
+      <label class="frete-estado">Ou escolha seu estado
+        <select><option value="">Selecione o estado</option></select>
+      </label>
+      <p class="frete-situacao" role="status"></p>
+      <fieldset class="opcoes-frete" hidden>
+        <legend class="frete-origem"></legend>
+      </fieldset>
+    </div>
+  </template>
+
   <template id="modelo-frete">
-    <li><strong class="nome"></strong><span class="prazo"></span><strong class="valor"></strong></li>
+    <label class="opcao-frete"><input type="radio"><span class="nome"></span><span class="prazo"></span><strong class="valor"></strong></label>
   </template>
 
   <template id="modelo-resumo">
@@ -357,10 +373,10 @@
   <script src="js/entrega.js"></script>
   <script src="js/comum.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/frete.js"></script>
   <script src="js/compra.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" integrity="sha384-9nhczxUqK87bcKHh20fSQcTGD4qq5GhayNYSYWqwBkINBhOfQLg/P5HG5lF1urn4" crossorigin="anonymous"></script>
   <script src="js/graficos.js"></script>
-  <script src="js/frete.js"></script>
   <script src="js/carrossel.js"></script>
   <script src="js/conta.js"></script>
   <script src="js/login.js"></script>

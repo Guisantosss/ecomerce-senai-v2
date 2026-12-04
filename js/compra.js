@@ -7,7 +7,7 @@ const Compra = (() => {
   const contador = $("#contador");
   let itens = Carrinho.ler();
   let sumirRecado;
-  let compraDoCarrinho = false;
+  let pedido = { lista: [], numero: 0, doCarrinho: false };
 
   function salvar(novos) {
     itens = novos;
@@ -74,21 +74,34 @@ const Compra = (() => {
     return linha;
   }
 
+  // A entrega faz parte da compra: o total soma o frete, e o QR code e o botão de concluir só aparecem com a entrega escolhida.
+  function atualizarPagamento(entrega = Frete.escolhida()) {
+    if (!janela.open) return;
+    const produtos = Carrinho.somar(pedido.lista);
+    $("#subtotal-compra").textContent = Carrinho.preco(produtos);
+    $("#frete-compra").textContent = entrega ? Carrinho.preco(entrega.centavos) : "Escolha a entrega";
+    const total = Carrinho.preco(produtos + (entrega?.centavos ?? 0));
+    $("#total-compra").textContent = total;
+    $("#a-pagar strong").textContent = total;
+    $("#a-pagar").hidden = !entrega;
+    $("#sem-entrega").hidden = Boolean(entrega);
+    $("#qr").hidden = !entrega;
+    $("#sem-qr").hidden = true;
+    $("#concluir").disabled = !entrega;
+    if (entrega) $("#qrcode").src = QrCode.endereco(Carrinho.resumo(pedido.lista, pedido.numero, entrega));
+  }
+
   // Abre a janela de compra com os itens do carrinho ou com um produto só ("Finalizar a compra" nos detalhes).
   function abrirCompra(lista, doCarrinho = false) {
-    const numero = Math.floor(100000 + Math.random() * 900000);
-    compraDoCarrinho = doCarrinho;
+    pedido = { lista, numero: Math.floor(100000 + Math.random() * 900000), doCarrinho };
     $("#resumo").replaceChildren(...lista.map(criarResumo));
-    $("#total-compra").textContent = Carrinho.preco(Carrinho.somar(lista));
-    $("#numero").textContent = numero;
-    $("#qr").hidden = false;
-    $("#sem-qr").hidden = true;
-    $("#qrcode").src = QrCode.endereco(Carrinho.resumo(lista, numero));
+    $("#numero").textContent = pedido.numero;
     $("#pagar").hidden = false;
     $("#pronto").hidden = true;
     $("#detalhes").close();
     gaveta.close();
     janela.showModal();
+    atualizarPagamento();
   }
 
   $("#ver-carrinho").addEventListener("click", abrirCarrinho);
@@ -100,9 +113,13 @@ const Compra = (() => {
     $("#sem-qr").hidden = false;
   });
 
+  Frete.montar($("#compra-frete"), atualizarPagamento);
+
   // A compra feita pelo carrinho esvazia o carrinho. A dos detalhes compra só aquele produto e não mexe nele.
   $("#concluir").addEventListener("click", () => {
-    if (compraDoCarrinho) salvar([]);
+    const { nome, dias } = Frete.escolhida();
+    if (pedido.doCarrinho) salvar([]);
+    $("#pronto-entrega").textContent = `Entrega ${nome.toLowerCase()}: ${Entrega.prazo(dias).toLowerCase()}.`;
     $("#pagar").hidden = true;
     $("#pronto").hidden = false;
     $("#pronto h2").focus();
