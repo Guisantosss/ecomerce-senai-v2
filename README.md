@@ -7,6 +7,8 @@ Catálogo de produtos feito com HTML, CSS e JavaScript puro. Os produtos vêm da
 - **Código:** https://github.com/Guisantosss/ecomerce-senai-v2
 - **Equipe:** G Santos e Amaral
 
+**Para entender e explicar o site**, leia [docs/como-o-site-funciona.md](docs/como-o-site-funciona.md): cada parte, os arquivos, um roteiro de apresentação e as perguntas mais comuns.
+
 ## Etapas
 
 O trabalho está dividido em epics, que o professor publica como issues. Cada entrega vira uma versão.
@@ -81,6 +83,7 @@ Com Node 22 ou mais novo, rode `npm test`. Os casos estão em [docs/teste-da-api
 | `js/carrossel.js` | Carrossel de destaques |
 | `img/` | Fotos da vitrine, do carrossel e da equipe |
 | `tests/` | Testes da API, do carrinho, do QR code, dos gráficos, do frete, da conta e das páginas |
+| `docs/como-o-site-funciona.md` | Guia do site para estudar e apresentar |
 | `docs/git-flow.md` | Como a equipe usa as branches |
 | `docs/teste-da-api.md` | Teste da API |
 
