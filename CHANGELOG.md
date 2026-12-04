@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## 0.11.3: Correção (04/12/2026)
+
+- Correção: o frete entra na compra. A janela de compra tem a parte Entrega, o total soma o frete e o QR code e o botão de concluir só aparecem com a entrega escolhida.
+- A entrega escolhida no modal Calcular frete já chega pronta na compra.
+
 ## 0.11.2: Organização do código (04/12/2026)
 
 - CSS organizado em 18 seções com índice, sem regras repetidas.
