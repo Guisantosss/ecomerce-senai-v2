@@ -1,6 +1,8 @@
 # Gôndola
 
-Catálogo de produtos feito com HTML, CSS e JavaScript puro. Os produtos vêm da API pública [DummyJSON](https://dummyjson.com/docs/products), o QR code da compra vem da API [goQR](https://goqr.me/api/) e os gráficos usam o [Chart.js](https://www.chartjs.org/) e o mapa usa o [Leaflet](https://leafletjs.com/) com o OpenStreetMap.
+![Página inicial da Gôndola: topo azul com a busca e quatro produtos em arcos coloridos](docs/tela-inicial.webp)
+
+Catálogo de produtos feito com HTML, CSS e JavaScript puro. Os produtos vêm da API pública [DummyJSON](https://dummyjson.com/docs/products), o QR code da compra vem da API [goQR](https://goqr.me/api/) os gráficos usam o [Chart.js](https://www.chartjs.org/), e o mapa usa o [Leaflet](https://leafletjs.com/) com o OpenStreetMap.
 
 - **Versão:** 0.11.1 ([histórico](CHANGELOG.md))
 - **Site:** https://guisantosss.github.io/ecomerce-senai-v2/
@@ -69,6 +71,7 @@ Com Node 22 ou mais novo, rode `npm test`. Os casos estão em [docs/teste-da-api
 | `css/estilo.css` | Visual |
 | `js/api.js` | Consultas à API e limite de 20 produtos |
 | `js/dados.js` | Categorias, cores e palavras em português |
+| `js/comum.js` | Ferramentas usadas pelos arquivos de tela |
 | `js/entrega.js` | Lojas, estados e cálculo do frete |
 | `js/conta.js` | Regras da conta de exercício |
 | `js/carrinho.js` | Regras do carrinho: somar, respeitar o estoque e guardar |
