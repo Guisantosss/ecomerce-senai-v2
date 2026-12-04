@@ -159,7 +159,7 @@
       </div>
     </div>
     <div class="largura rodape-base">
-      <p>Produtos fictícios, com preços em dólar. Site na versão 0.11.1.</p>
+      <p>Produtos fictícios, com preços em dólar. Site na versão 0.11.2.</p>
     </div>
   </footer>
 
@@ -192,7 +192,7 @@
   <dialog id="frete" class="janela frete" aria-labelledby="frete-titulo" closedby="any">
     <form method="dialog"><button class="fechar" aria-label="Fechar">×</button></form>
     <div class="frete-corpo">
-      <h2 id="frete-titulo">Calcular o frete</h2>
+      <h2 id="frete-titulo" class="titulo-janela">Calcular o frete</h2>
       <p class="painel-sub">Achamos a loja mais perto de você e mostramos o preço e o prazo da entrega. Sua localização não é guardada.</p>
       <button type="button" id="usar-localizacao" class="botao localizar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Usar minha localização</button>
       <label class="frete-estado">Ou escolha seu estado
@@ -202,7 +202,7 @@
       <div id="frete-resultado" class="frete-resultado" hidden>
         <p id="frete-origem"></p>
         <ul id="opcoes-frete" class="opcoes-frete"></ul>
-        <p class="nota">Valores de exercício, calculados pela distância em linha reta até a loja.</p>
+        <p class="observacao">Valores de exercício, calculados pela distância em linha reta até a loja.</p>
       </div>
     </div>
   </dialog>
@@ -210,7 +210,7 @@
   <dialog id="graficos" class="janela painel" aria-labelledby="graficos-titulo" closedby="any">
     <form method="dialog"><button class="fechar" aria-label="Fechar">×</button></form>
     <div class="painel-corpo">
-      <h2 id="graficos-titulo">A prateleira em números</h2>
+      <h2 id="graficos-titulo" class="titulo-janela">A prateleira em números</h2>
       <p class="painel-sub">Todos os produtos da loja, agrupados por categoria.</p>
       <dl class="numeros">
         <div><dt>Produtos</dt><dd id="n-produtos">–</dd></div>
@@ -240,7 +240,7 @@
     <form method="dialog"><button class="fechar" aria-label="Fechar">×</button></form>
     <div id="pagar" class="compra-grade">
       <div class="pedido">
-        <h2 id="compra-titulo">Finalizar a compra</h2>
+        <h2 id="compra-titulo" class="titulo-janela">Finalizar a compra</h2>
         <ul id="resumo" class="resumo"></ul>
         <p class="total">Total <strong id="total-compra"></strong></p>
       </div>
@@ -252,7 +252,7 @@
       </div>
     </div>
     <div id="pronto" class="pronto" data-cor="verde" hidden>
-      <h2 tabindex="-1">Pedido <span id="numero"></span> confirmado</h2>
+      <h2 class="titulo-janela" tabindex="-1">Pedido <span id="numero"></span> confirmado</h2>
       <p>Obrigado pela compra! Como este site é um exercício, nada foi cobrado nem será entregue.</p>
       <form method="dialog"><button class="botao">Continuar comprando</button></form>
     </div>
@@ -262,8 +262,8 @@
     <form method="dialog"><button class="fechar" aria-label="Fechar">×</button></form>
     <div class="login-corpo">
       <div id="login-entrar">
-        <h2>Entre na sua conta</h2>
-        <p class="nota">Login de exercício: não há servidor, e a senha não é guardada nem enviada.</p>
+        <h2 class="titulo-janela">Entre na sua conta</h2>
+        <p class="observacao">Login de exercício: não há servidor, e a senha não é guardada nem enviada.</p>
         <form id="formulario-login" class="formulario">
           <label for="login-email">E-mail</label>
           <input id="login-email" name="email" type="email" autocomplete="email" required maxlength="120">
@@ -274,7 +274,7 @@
         </form>
       </div>
       <div id="login-pronto" hidden>
-        <h2 id="login-ola" tabindex="-1"></h2>
+        <h2 id="login-ola" class="titulo-janela" tabindex="-1"></h2>
         <p>Você entrou como <strong id="login-conta"></strong>.</p>
         <div class="acoes">
           <button type="button" id="sair" class="botao">Sair da conta</button>
@@ -287,7 +287,7 @@
   <template id="modelo-categoria">
     <label class="categoria"><input type="radio" name="categoria" form="busca"><span></span></label>
   </template>
-  
+
   <template id="modelo-vazio"><li class="card-vazio"></li></template>
 
   <template id="modelo-card">
@@ -355,6 +355,7 @@
   <script src="js/carrinho.js"></script>
   <script src="js/qrcode.js"></script>
   <script src="js/entrega.js"></script>
+  <script src="js/comum.js"></script>
   <script src="js/app.js"></script>
   <script src="js/compra.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" integrity="sha384-9nhczxUqK87bcKHh20fSQcTGD4qq5GhayNYSYWqwBkINBhOfQLg/P5HG5lF1urn4" crossorigin="anonymous"></script>

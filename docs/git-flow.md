@@ -61,4 +61,5 @@ O formato é `maior.menor.correção`. Cada entrega de epic sobe o número do me
 | `docs:` | Documentação |
 | `style:` | Visual |
 | `test:` | Testes |
+| `refactor:` | Organiza o código sem mudar o que o site faz |
 | `chore:` | Configuração e versão |
