@@ -1,5 +1,9 @@
 # Histórico de versões
 
+## 0.11.4: Documentação (04/12/2026)
+
+- Cada feature tem sua branch no GitHub (35 branches feature/), e o git-flow.md lista todas, agrupadas por parte do site.
+
 ## 0.11.3: Correção (04/12/2026)
 
 - Correção: o frete entra na compra. A janela de compra tem a parte Entrega, o total soma o frete e o QR code e o botão de concluir só aparecem com a entrega escolhida.
