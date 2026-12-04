@@ -92,7 +92,7 @@ Com Node 22 ou mais novo, rode `npm test`. Os casos estão em [docs/teste-da-api
 
 ## Como contribuir
 
-O projeto usa git-flow. Leia [docs/git-flow.md](docs/git-flow.md) antes do primeiro commit.
+O projeto usa git-flow. Leia [docs/git-flow.md](docs/git-flow.md) antes do primeiro commit. Cada feature tem sua branch no GitHub (`feature/carrinho-de-compra`, `feature/pagina-de-contato`...); a lista por parte do site está em [Features do projeto](docs/git-flow.md#features-do-projeto).
 
 ## Limitações
 

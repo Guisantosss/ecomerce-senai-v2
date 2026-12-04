@@ -289,6 +289,8 @@ O projeto segue o **git-flow**, um combinado sobre para que serve cada branch (d
 | `hotfix/x.y.z` | Correção rápida do que já foi lançado (0.4.1 e 0.5.1) |
 | `gh-pages` | Cópia da `main` que o GitHub Pages publica |
 
+**Cada feature tem sua branch no GitHub**, como `feature/carrinho-de-compra`, `feature/pagina-de-contato` e `feature/tela-de-login`. A lista completa, agrupada por parte do site, está em [git-flow.md](git-flow.md#features-do-projeto). No GitHub, ela aparece na aba **Branches**.
+
 Os commits seguem um padrão no começo da mensagem: `feat:` para função nova, `fix:` para correção, `style:` para visual, `test:` para testes e `chore:` para manutenção.
 
 ### Versões e epics
