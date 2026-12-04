@@ -126,6 +126,12 @@ A faixa escura mostra 4 benefícios (entrega, pagamento seguro, troca, atendimen
 
 A localização não é guardada.
 
+**O frete entra na compra.** O mesmo bloco de cálculo aparece em dois lugares: no modal "Calcular frete" e na janela de compra (seção 3.9). Os dois compartilham uma escolha só: se a pessoa calculou o frete no modal, a compra já abre com aquela entrega. Quando o lugar é informado, a entrega **Econômica** já vem marcada, e dá para trocar para **Expressa**.
+
+No código, `frete.js` cria o objeto `Frete`:
+- `Frete.montar(lugar, aoMudar)` põe o bloco de cálculo num lugar da página e avisa a cada troca;
+- `Frete.escolhida()` devolve a entrega escolhida (nome, preço e prazo).
+
 ### 3.5 Prateleira de produtos (`app.js`, `api.js`)
 
 - **Filtro por categoria:** uma pílula para cada uma das 24 categorias, com a cor do grupo. Escolher uma categoria apaga a busca; buscar uma palavra volta o filtro para "Tudo".
@@ -170,10 +176,12 @@ Ao abrir os detalhes, o site busca o produto completo na API (`/products/{id}`) 
 
 ### 3.9 Compra e QR code (`compra.js`, `qrcode.js`)
 
-1. A janela de compra mostra o resumo do pedido, com cada item, quantidade, preço e o total.
-2. O site sorteia um número de pedido e monta um texto curto: "Gôndola, pedido 123456: 3 itens, total US$ 40,33. Pagamento simulado, nada foi cobrado."
-3. Esse texto vai para a API **goQR**, que devolve a imagem do QR code. Apontando a câmera do celular, aparece esse texto.
-4. **Concluir compra** mostra "Pedido 123456 confirmado". Se a compra veio do carrinho, o carrinho é esvaziado.
+1. A janela de compra mostra o resumo do pedido, com cada item, quantidade e preço.
+2. Na parte **Entrega**, a pessoa usa a localização ou escolhe o estado e marca Econômica ou Expressa (seção 3.4).
+3. A soma aparece embaixo: **Produtos + Frete = Total**. O "Total a pagar" também aparece ao lado do QR code.
+4. **Sem entrega escolhida, não há QR code e o botão Concluir fica bloqueado.** Escolhida a entrega, o site monta um texto curto: "Gôndola, pedido 123456: 3 itens, entrega econômica US$ 3,91, total US$ 44,24. Pagamento simulado, nada foi cobrado."
+5. Esse texto vai para a API **goQR**, que devolve a imagem do QR code. Apontando a câmera do celular, aparece esse texto. Trocar a entrega atualiza o total e o QR code na hora.
+6. **Concluir compra** mostra "Pedido 123456 confirmado" e o prazo da entrega escolhida. Se a compra veio do carrinho, o carrinho é esvaziado.
 
 O pagamento é **simulado**: não é um Pix de verdade (os preços estão em dólar e a loja é de estudo). Se o QR code não carregar, aparece um aviso no lugar.
 
@@ -240,7 +248,7 @@ O botão **Ver em gráficos** abre o painel "A prateleira em números":
 | `app.js` | Tela | Busca, filtro, cards e janela de detalhes |
 | `compra.js` | Tela | Botão e gaveta do carrinho, aviso de produto adicionado e janela de compra. Devolve o objeto `Compra` |
 | `graficos.js` | Tela | Painel de gráficos com Chart.js |
-| `frete.js` | Tela | Modal do frete com a localização ou o estado |
+| `frete.js` | Tela | Bloco de cálculo do frete (no modal e na compra). Devolve o objeto `Frete` |
 | `carrossel.js` | Tela | Carrossel de destaques |
 | `contato.js` | Tela | Formulário de contato |
 | `mapa.js` | Tela | Mapa das lojas com Leaflet |
@@ -297,6 +305,9 @@ Os commits seguem um padrão no começo da mensagem: `feat:` para função nova,
 | 0.9.0 | 07 | Página sobre nós e visual novo |
 | 0.10.0 | 09 | Gráficos |
 | 0.11.0 | 10 | Login, frete e mapa com Leaflet |
+| 0.11.1 | | Este guia |
+| 0.11.2 | | Código organizado (clean code) |
+| 0.11.3 | 10 | Frete somado na compra |
 
 O Epic 08 saiu antes dos Epics 06 e 07. Por isso, a partir da 0.6.0, o número da versão segue a ordem de entrega e não o número do epic. O histórico completo está em [CHANGELOG.md](../CHANGELOG.md).
 
@@ -307,7 +318,7 @@ O Epic 08 saiu antes dos Epics 06 e 07. Por isso, a partir da 0.6.0, o número d
 1. **Abra o site** e mostre o topo: a vitrine e o cabeçalho que fica fixo ao rolar.
 2. **Busque "relógios"** e explique a tradução para `watch`. Depois clique numa categoria no filtro.
 3. **Clique no + de um produto** e mostre o número do carrinho subindo. Abra os detalhes de outro produto e mostre os 3 botões.
-4. **Abra o carrinho**, mude uma quantidade, **finalize a compra** e mostre o QR code. Se der, leia o QR code com o celular.
+4. **Abra o carrinho**, mude uma quantidade e **finalize a compra**. Escolha o estado na parte Entrega, troque entre Econômica e Expressa e mostre o total e o QR code mudando. Se der, leia o QR code com o celular.
 5. **Calcular frete:** escolha um estado e explique a loja mais perto e o preço pela distância.
 6. **Ver em gráficos:** troque as abas e explique a escala do preço.
 7. **Entrar:** faça login e mostre o "Olá" no cabeçalho. Explique que só o e-mail é guardado.
@@ -335,7 +346,7 @@ Porque o computador erra um pouquinho ao somar números quebrados. Com inteiros,
 Não. O QR code só mostra o resumo do pedido, e nada é cobrado.
 
 **Como o frete é calculado?**
-Pela distância em linha reta (fórmula de Haversine) entre a pessoa e a loja mais perto. O preço é uma taxa fixa mais um valor por km.
+Pela distância em linha reta (fórmula de Haversine) entre a pessoa e a loja mais perto. O preço é uma taxa fixa mais um valor por km, e ele é somado no total da compra.
 
 **A senha do login é guardada?**
 Não. A função que guarda a conta só recebe o e-mail.
