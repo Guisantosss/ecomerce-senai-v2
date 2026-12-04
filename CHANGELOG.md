@@ -1,5 +1,9 @@
 # Histórico de versões
 
+## 0.11.1: Documentação (04/12/2026)
+
+- Guia de como o site funciona, com roteiro de apresentação e perguntas comuns.
+
 ## 0.11.0: Epic 10 (03/12/2026)
 
 - Tela de login ao clicar no emblema da loja, no cabeçalho de todas as páginas (guarda só o e-mail).
