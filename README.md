@@ -11,6 +11,14 @@ Catálogo de produtos feito com HTML, CSS e JavaScript puro. Os produtos vêm da
 
 **Para entender e explicar o site**, leia [docs/como-o-site-funciona.md](docs/como-o-site-funciona.md): cada parte, os arquivos, um roteiro de apresentação e as perguntas mais comuns.
 
+## Destaques técnicos
+
+- **Sem framework, com módulos separados por responsabilidade.** Regras de negócio (carrinho, frete, conta, QR code) ficam em arquivos que não tocam na tela; os arquivos de tela só montam a interface. Por isso as regras são testáveis no Node, sem navegador.
+- **43 testes com `node:test`**, sem bibliotecas extras: API, carrinho, frete, conta, QR code, gráficos e páginas.
+- **Frete pela distância real.** A localização do navegador (ou a capital do estado escolhido) é comparada com as três lojas pela fórmula de Haversine, e o frete entra no total e no QR code da compra.
+- **Carrinho que respeita o estoque** da API e fica salvo no `localStorage`.
+- **Processo de equipe de verdade:** 140 commits em git-flow, 35 branches de feature mantidas no GitHub, Conventional Commits, 17 versões marcadas e [changelog](CHANGELOG.md) por entrega.
+
 ## Etapas
 
 O trabalho está dividido em epics, que o professor publica como issues. Cada entrega vira uma versão.
